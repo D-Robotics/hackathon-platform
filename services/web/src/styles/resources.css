@@ -1,0 +1,34 @@
+.resource-page .resource-verification, .resource-grid, .resource-admin-list { margin-bottom: 20px; }
+.resource-card, .resource-admin-row, .resource-verification { min-width: 0; overflow-wrap: anywhere; }
+.resource-grid, .resource-contacts, .resource-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ui .resource-card { display: flex; flex-direction: column; align-items: stretch; gap: 14px; margin: 0; padding: 24px; }
+.resource-card h2, .resource-admin-row h2, .resource-verification h2 { margin: 6px 0 10px; font-size: 1.25rem; line-height: 1.4; }
+.resource-card h3 { margin: 0 0 6px; font-size: .95rem; }
+.resource-card p { margin: 0; }
+.resource-meta, .resource-filters, .resource-stats, .resource-check { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.resource-meta { font-size: .85rem; color: var(--muted); }
+.resource-meta span + span { border-left: 1px solid var(--line); padding-left: 8px; }
+.resource-card footer { margin-top: auto; padding-top: 6px; }
+.resource-lines { white-space: pre-wrap; }
+.resource-value { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; row-gap: 4px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+.resource-value > b { grid-column: 1; font-weight: 600; }
+.resource-value > button { grid-column: 2; grid-row: 1 / 3; }
+.resource-filters { margin: 16px 0; }
+.resource-filters .chip[aria-pressed="true"] { color: var(--accent-text); background: var(--accent-soft); border-color: var(--accent); }
+.resource-admin-list { display: grid; gap: 12px; }
+.ui .resource-admin-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 20px; margin: 0; }
+.resource-admin-row > :first-child { flex: 1 1 200px; }
+.resource-list-detail { display: grid; gap: 4px; flex: 1 1 180px; min-width: 0; font-size: .9rem; }
+.resource-list-detail a { color: var(--accent-text); overflow-wrap: anywhere; }
+.resource-stats { gap: 16px; color: var(--muted); }
+.resource-stats b { color: var(--fg); }
+.resource-form-full { grid-column: 1 / -1; }
+.resource-form input.input, .resource-form textarea { width: 100%; }
+.resource-check { min-height: 40px; cursor: pointer; }
+.resource-claims td, .resource-claims th { white-space: nowrap; }
+@media (max-width: 700px) {
+  .resource-grid, .resource-contacts, .resource-form { grid-template-columns: minmax(0, 1fr); }
+  .ui .resource-card { padding: 18px; }
+  .resource-card footer .btn { width: 100%; }
+  .resource-admin-actions { width: 100%; }
+}

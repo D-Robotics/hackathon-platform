@@ -1,0 +1,30 @@
+/* Workspace actions: primary commits, secondary navigation, quiet utilities. */
+.ui .page .btn, .ui .dialog .btn { min-height: 40px; line-height: 1.4; }
+.ui .page .btn--quiet, .ui .dialog .btn--quiet { background: transparent; border-color: transparent; color: var(--muted); }
+.ui .page .btn--quiet:hover:not(:disabled), .ui .dialog .btn--quiet:hover:not(:disabled) { background: var(--panel-2); border-color: var(--line-strong); color: var(--fg); }
+.ui .page .btn--ghost, .ui .dialog .btn--ghost { background: var(--panel); border-color: var(--line-strong); color: var(--fg); }
+.ui .page .btn--danger, .ui .dialog .btn--danger { background: transparent; border-color: color-mix(in srgb, var(--danger) 45%, transparent); color: var(--danger); }
+.ui .page .btn--primary, .ui .dialog .btn--primary { background: var(--accent-solid); border-color: transparent; color: var(--ink); }
+/* Row actions stay outlined even when marked primary; see .table .actions in platform.css. */
+.ui .page .table .actions .btn--primary { background: var(--panel); border-color: var(--accent-line); color: var(--accent-text); }
+.ui .page .table .actions .btn--primary:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent-text); }
+.ui .page .btn--primary:hover:not(:disabled), .ui .dialog .btn--primary:hover:not(:disabled) { background: var(--accent-hover); }
+.ui .page .btn:disabled, .ui .dialog .btn:disabled { cursor: not-allowed; pointer-events: auto; }
+.ui .disabled-action { align-items: stretch; gap: 6px; max-width: 100%; }
+.ui .disabled-action .action-reason { max-width: 22em; font-size: 12px; line-height: 1.5; text-align: left; white-space: normal; }
+.ui .dialog__actions { align-items: flex-start; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+.ui .dialog__actions > .disabled-action { margin-left: 0; min-width: 104px; }
+.ui .dialog__actions .btn { min-height: 44px; min-width: 104px; }
+.ui .table .actions .btn + .btn { margin-left: 0; }
+.ui .table .actions > .btn, .ui .table .actions > .disabled-action { margin: 4px; }
+.ui .row > .disabled-action + .disabled-action { margin-left: 0; }
+.ui .team-controls { gap: 12px; }
+@media (max-width: 600px) {
+  .ui .page .btn, .ui .dialog .btn { min-height: 44px; }
+  .ui .dialog__actions > .disabled-action { flex: 1 1 104px; }
+  .ui .dialog__actions .btn { white-space: normal; height: auto; padding-block: 10px; }
+  .ui .table .actions > .btn, .ui .table .actions > .disabled-action { margin: 0; }
+  .ui .team-controls > .btn { flex: 1 1 120px; }
+}
+
+@media (max-width: 600px) { .ui .page .judge-table.table--stack td.actions .judge-table__view { min-height: 44px; padding-inline: 16px; } }

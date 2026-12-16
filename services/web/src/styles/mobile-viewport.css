@@ -1,0 +1,139 @@
+.dialog__heading { display: flex; align-items: center; gap: 12px; flex: none; }
+.dialog__heading h3 { flex: 1; min-width: 0; margin: 0; }
+.dialog__close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line-strong); border-radius: 50%; background: transparent; color: var(--fg); font: inherit; font-size: 24px; cursor: pointer; }
+.dialog__close:disabled { opacity: .4; cursor: not-allowed; }
+.keyboard-dismiss { flex: none; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 22px; background: var(--panel); color: var(--fg); font: inherit; font-size: 14px; cursor: pointer; }
+.keyboard-dismiss--floating { position: fixed; z-index: 25; right: 16px; top: calc(var(--visible-top, 0px) + var(--visible-height, 100dvh) - 56px - env(safe-area-inset-bottom, 0px)); box-shadow: var(--shadow-lg); }
+@media (max-width: 760px) {
+  .ui input, .ui textarea, .ui select { font-size: 16px; }
+  .ui .apply { padding-bottom: calc(72px + var(--keyboard-inset, 0px)); }
+  .ui .dialog[open] { position: fixed; top: calc(var(--visible-top, 0px) + 8px); bottom: auto; margin-top: 0; margin-bottom: 0; max-height: calc(var(--visible-height, 100dvh) - 16px); box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; padding: 16px; }
+  .ui .dialog[open] > .dialog__body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .ui .dialog[open] > .dialog__actions { flex: none; margin-top: 12px; padding-top: 12px; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .ui .dialog__heading { gap: 8px; margin-bottom: 8px; }
+  .ui .dialog__heading h3 { font-size: 18px; }
+  .ui .dialog__heading .keyboard-dismiss { padding: 6px 8px; font-size: 12px; }
+}
+
+/* Keep status text and selected tabs legible at desktop table widths. */
+.ui .page .badge, .ui .dialog .badge { height: auto; min-height: 24px; flex-shrink: 0; line-height: 1.5; white-space: nowrap; }
+.ui .review-workspace .table colgroup { display: none; }
+.ui .review-workspace .table { table-layout: auto; }
+.ui .review-workspace .table td:last-child { min-width: 120px; }
+.ui .page .tabs button { box-shadow: none; }
+.ui .page .tabs button[aria-selected=true] { box-shadow: inset 0 -2px 0 var(--accent); }
+.brand-header .account-menu__trigger { display: block; line-height: 44px; text-overflow: ellipsis; }
+.brand-mobile-menu__tools { display: flex; align-items: center; gap: 12px; }
+.brand-mobile-menu__tools .theme-toggle { width: 44px; height: 44px; padding: 10px; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--panel); color: var(--fg); }
+.brand-mobile-menu__tools .theme-toggle svg { width: 20px; height: 20px; }
+@media (max-width: 760px) {
+  .ui .page :is(input.input, select.select, textarea.textarea), .ui .dialog :is(input.input, select.select, textarea.textarea) { font-size: 16px; }
+  .ui :is(.page,.dialog) .btn { min-height: 44px; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+  .ui .dialog[open] { width: min(680px, calc(100vw - 24px)); max-width: calc(100vw - 24px); }
+  .ui .dialog .dialog__actions { flex-wrap: wrap; }
+  .ui .dialog .dialog__actions > .btn { flex: 1 1 120px; }
+  .ui .dialog__heading h3 { overflow-wrap: anywhere; }
+  .ui .page .tabs { gap: 8px 14px; }
+  .ui .page .tabs button { min-height: 44px; padding-inline: 6px; }
+  .ui .page .table.table--stack, .ui .dialog .table.table--stack { display: block; min-width: 0; width: 100%; table-layout: auto; }
+  .ui :is(.page,.dialog) .table.table--stack :is(colgroup,thead) { display: none; }
+  .ui :is(.page,.dialog) .table.table--stack tbody { display: block; width: 100%; }
+  .ui :is(.page,.dialog) .table.table--stack tr { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px 16px; padding: 20px 16px; width: 100%; border-bottom: 1px solid var(--line); }
+  .ui :is(.page,.dialog) .table.table--stack td { display: block; width: auto; min-width: 0; max-width: none; padding: 0; border: 0; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+  .ui :is(.page,.dialog) .table.table--stack td:is(:first-child,.person,.wrap,.actions,.admin-device-cell,.admin-purpose-cell), .ui :is(.page,.dialog) .table.table--stack td:has(input[type=checkbox]) { grid-column: 1 / -1; }
+  .ui :is(.page,.dialog) .table.table--stack td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 5px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+  .ui :is(.page,.dialog) .table.table--stack .clip { overflow: visible; text-overflow: clip; white-space: normal; }
+  .ui :is(.page,.dialog) .table.table--stack .clamp { display: block; overflow: visible; -webkit-line-clamp: unset; }
+  .ui :is(.page,.dialog) .table.table--stack .row-open::after { display: none; }
+  .ui :is(.page,.dialog) .table.table--stack .row-open__btn { white-space: normal; text-align: left; overflow-wrap: anywhere; min-height: 36px; }
+  .ui :is(.page,.dialog) .table.table--stack .material-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ui :is(.page,.dialog) .table.table--stack input[type=checkbox] { width: 24px; height: 24px; vertical-align: middle; }
+  .ui :is(.page,.dialog) .table.table--stack thead:has(input[type=checkbox]) { display: block; }
+  .ui :is(.page,.dialog) .table.table--stack thead tr { display: block; padding-block: 12px; }
+  .ui :is(.page,.dialog) .table.table--stack th { display: none; }
+  .ui :is(.page,.dialog) .table.table--stack th:has(input[type=checkbox]) { display: block; padding: 0; border: 0; }
+  .ui :is(.page,.dialog) .table.table--stack th:has(input[type=checkbox])::after { content: '全选本页'; margin-left: 12px; color: var(--muted); font-weight: 400; }
+}
+@media (max-width: 640px) {
+  .brand-header .theme-toggle { display: none; }
+  .brand-header .account-menu__trigger { max-width: 96px; min-width: 44px; }
+  .brand-header .header-inbox, .brand-header .menu-btn { min-height: 44px; min-width: 36px; }
+  .brand-header .head-actions { gap: 8px; }
+  .brand-header .account-menu__panel { position: fixed; top: calc(var(--head-h) + env(safe-area-inset-top,0px) + 8px); left: 12px; right: 12px; width: auto; max-height: calc(100dvh - var(--head-h) - 32px); overflow-y: auto; }
+}
+@media (max-width: 359px) {
+  .brand-header .account-menu__trigger { max-width: 56px; }
+  .brand-header .head-actions { gap: 4px; }
+}
+
+/* Review filters use the full pane width; search never squeezes status tabs. */
+.ui .review-workspace .review-toolbar { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; padding: 20px; }
+.ui .review-workspace .review-tabs { width: 100%; gap: 6px 14px; }
+.ui .review-workspace .review-tabs button { padding: 10px 4px; min-height: 44px; }
+.ui .review-workspace .review-toolbar .search { width: 100%; max-width: none; }
+.ui .review-workspace .table .person > .row-open__btn { min-height: 28px; }
+.ui .review-workspace .review-person-org { margin-top: 4px; font-size: 12px; }
+.ui .review-workspace .review-full-link { width: fit-content; margin-top: 6px; padding-block: 4px; font-size: 12px; }
+.ui .dialog .dialog__close { display: grid; place-items: center; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; line-height: 1; }
+.ui .dialog .dialog__close svg { display: block; width: 20px; height: 20px; }
+.ui .dialog--identity .dialog__actions { justify-content: center; }
+.ui .dialog--identity .dialog__actions > .btn { flex: none; min-width: 144px; }
+
+/* Review selections sit beside the applicant on compact screens. */
+.ui .review-select-all { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+.ui .review-select-all span { display: none; }
+.ui .review-select { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; cursor: pointer; }
+@media (max-width: 760px) {
+  .ui :is(.page,.dialog) .table.table--applications tbody tr { grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; }
+  .ui :is(.page,.dialog) .table.table--applications td.review-select-cell { grid-column: 1; grid-row: 1; display: flex; align-items: flex-start; }
+  .ui :is(.page,.dialog) .table.table--applications td.review-select-cell + td.person { grid-column: 2 / -1; grid-row: 1; align-self: center; }
+  .ui :is(.page,.dialog) .table.table--applications td.review-submitted { grid-column: 1 / 3; }
+  .ui :is(.page,.dialog) .table.table--applications td.review-application-status { grid-column: 3; }
+  .ui :is(.page,.dialog) .table.table--applications td.review-opinions { grid-column: 1 / -1; }
+  .ui :is(.page,.dialog) .table.table--applications td.review-opinions:empty { display: none; }
+  .ui :is(.page,.dialog) .table.table--applications td.review-opinions::after { display: none; }
+  .ui :is(.page,.dialog) .table.table--applications th:has(input[type=checkbox])::after { content: none; }
+  .ui .review-select-all { min-height: 44px; }
+  .ui .review-select-all span { display: inline; color: var(--muted); font-weight: 400; }
+}
+
+/* Mobile review starts with reading; selection is an explicit, reversible mode. */
+.ui .review-mobile-selection { display: none; }
+@media (max-width: 760px) {
+  .ui .review-mobile-selection { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px 12px; }
+  .ui .review-mobile-selection > span { color: var(--muted); font-size: 13px; }
+  .ui .review-mobile-selection .btn { min-height: 44px; }
+  .ui :is(.page,.dialog) .application-list[data-mobile-selection=false] .table.table--applications thead,
+  .ui :is(.page,.dialog) .application-list[data-mobile-selection=false] .table.table--applications td.review-select-cell,
+  .ui :is(.page,.dialog) .application-list[data-mobile-selection=false] .batch-bar { display: none; }
+  .ui :is(.page,.dialog) .application-list[data-mobile-selection=false] .table.table--applications tbody tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ui :is(.page,.dialog) .application-list[data-mobile-selection=false] .table.table--applications td.review-select-cell + td.person { grid-column: 1 / -1; }
+  .ui :is(.page,.dialog) .application-list[data-mobile-selection=false] .table.table--applications td.review-submitted { grid-column: 1; }
+  .ui :is(.page,.dialog) .application-list[data-mobile-selection=false] .table.table--applications td.review-application-status { grid-column: 2; }
+  .ui :is(.page,.dialog) .application-list[data-mobile-selection=true] .table.table--applications tr[data-picked=true] { background: var(--accent-soft); }
+}
+
+/* Keep application navigation available throughout a long review. */
+.ui .review-head {
+  position: sticky; top: 64px; z-index: 16; align-items: center;
+  background: var(--bg); padding-block: 12px; border-bottom: 1px solid var(--line);
+}
+.ui .review-head > .stack-sm { min-width: 0; flex: 1 1 160px; }
+.ui .review-head .ui-h2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 24ch; }
+.ui .review-head__actions, .ui .review-head__actions .review-nav { flex-wrap: nowrap; gap: 8px; }
+.ui .review-head__actions .btn { white-space: nowrap; }
+@media (min-width: 1081px) {
+  .ui .review-sidebar { top: 184px; max-height: calc(100dvh - 204px); }
+}
+@media (max-width: 600px) {
+  .ui .review-head { gap: 8px; padding-block: 8px; }
+  .ui .review-head > .stack-sm { flex-basis: 100%; gap: 2px; }
+  .ui .review-head .ui-h2 { font-size: 18px; }
+  .ui .review-head__actions { width: 100%; justify-content: flex-end; gap: 6px; }
+  .ui .review-head__actions .review-nav { flex: 1; justify-content: flex-end; gap: 6px; }
+  .ui .review-head__actions .btn { padding-inline: 10px; font-size: 13px; }
+}
+@media print { .ui .review-head { position: static; } }
+
+.ui .application-external-link { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.ui .application-external-link:hover { color: var(--accent); }

@@ -1,0 +1,9 @@
+/*
+ * Sora from design/fonts (tokens.css asks for "Sora"). Chinese text uses the system
+ * fonts in --font-sans; the Glow Sans files in design/fonts are deliberately not
+ * loaded (design/index.html: no 55 MB font download on every page).
+ */
+@font-face { font-family: 'Sora'; font-style: normal; font-weight: 400; font-display: swap; src: url(../../../../design/fonts/sora-0.ttf) format('truetype'); }
+@font-face { font-family: 'Sora'; font-style: normal; font-weight: 500; font-display: swap; src: url(../../../../design/fonts/sora-1.ttf) format('truetype'); }
+@font-face { font-family: 'Sora'; font-style: normal; font-weight: 600; font-display: swap; src: url(../../../../design/fonts/sora-2.ttf) format('truetype'); }
+@font-face { font-family: 'Sora'; font-style: normal; font-weight: 700 800; font-display: swap; src: url(../../../../design/fonts/sora-3.ttf) format('truetype'); }

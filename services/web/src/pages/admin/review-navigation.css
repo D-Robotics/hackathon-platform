@@ -1,0 +1,22 @@
+.ui .application-list { scroll-margin-top: 88px; }
+.ui .page .table-foot.numbered-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.ui .numbered-pager__count { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.ui .page .numbered-pager > .row.numbered-pager__controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px 20px; }
+.ui .numbered-pager__pages, .ui .numbered-pager__jump, .ui .numbered-pager__jump label { display: flex; align-items: center; gap: 6px; }
+.ui .numbered-pager button, .ui .numbered-pager input { box-sizing: border-box; height: 36px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--fg); font: inherit; font-size: 13px; }
+.ui .numbered-pager button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 36px; padding: 0 10px; cursor: pointer; white-space: nowrap; }
+.ui .numbered-pager button:hover:not(:disabled) { border-color: var(--line-strong); background: var(--control-hover); }
+.ui .numbered-pager button[aria-current="page"] { color: var(--brand-selected); border-color: var(--brand-selected-line); background: var(--brand-selected-bg); font-weight: 600; }
+.ui .numbered-pager button:disabled, .ui .numbered-pager input:disabled { opacity: .45; cursor: default; }
+.ui .numbered-pager :is(button, input):focus-visible { outline: 2px solid var(--brand-selected); outline-offset: 2px; }
+.ui .numbered-pager__gap { color: var(--muted); padding: 0 2px; }
+.ui .numbered-pager__jump { margin: 0; font-size: 13px; color: var(--muted); }
+.ui .numbered-pager__jump input { width: 62px; padding: 0 6px; text-align: center; }
+@media (max-width: 640px) {
+  .ui .page .table-foot.numbered-pager { justify-content: center; padding: 16px 12px; gap: 10px; }
+  .ui .page .numbered-pager > .row.numbered-pager__controls { width: 100%; justify-content: center; gap: 12px; }
+  .ui .numbered-pager__pages { justify-content: center; gap: 4px; }
+  .ui .numbered-pager button { min-width: 32px; min-height: 40px; padding: 0 7px; }
+  .ui .numbered-pager__step-label, .ui .numbered-pager button.numbered-pager__neighbor { display: none; }
+  .ui .numbered-pager__jump input { height: 40px; }
+}

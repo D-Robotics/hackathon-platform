@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-*/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+var/
+backups/
+*.log
+.DS_Store
+playwright-report/
+test-results/

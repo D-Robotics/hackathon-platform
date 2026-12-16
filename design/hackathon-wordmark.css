@@ -1,0 +1,9 @@
+/* The platform mark stays compact and square across all navigation breakpoints. */
+:root:root body.ui .brand-header.brand-header .brand .platform-mark,
+:root:root body.ui .brand-header.brand-header[data-auth-state="member"] .brand .platform-mark,
+:root:root body.ui .brand-header.brand-header[data-auth-state="guest"] .brand .platform-mark {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  filter: none;
+}

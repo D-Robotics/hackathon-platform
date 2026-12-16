@@ -1,0 +1,56 @@
+/* One geometry for the activity site and every platform role. */
+.shared-header.shared-header.shared-header {
+  box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center; gap: 24px; height: 76px; min-height: 76px; padding: 12px 32px;
+  font-family: var(--font-sans, "PingFang SC", "Microsoft YaHei", sans-serif); font-size: 14px; line-height: 20px;
+}
+.shared-header.shared-header.shared-header :is(.nav__brand, .topbar__brand) { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.shared-header.shared-header.shared-header :is(.nav__brand img, .topbar__brand img) { display: block; width: 130px; height: auto; }
+.shared-header.shared-header.shared-header :is(.nav__divider, .nav__event, .topbar--participant .topbar__brand > span) { display: none; }
+/* Organisers, staff and judges see which workspace they are in beside the wordmark. */
+.shared-header.shared-header.shared-header .topbar__brand > span { padding-left: 12px; border-left: 1px solid var(--line-strong); font-size: 13px; color: var(--muted); white-space: nowrap; }
+.shared-header.shared-header.shared-header :is(.nav__links, .topbar__nav) {
+  display: flex; align-items: center; justify-content: safe center; min-width: 0; gap: 8px;
+  margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; white-space: nowrap;
+}
+.shared-header.shared-header.shared-header :is(.nav__links, .topbar__nav) a {
+  box-sizing: border-box; flex-shrink: 0; padding: 8px 12px; height: 36px;
+  font-size: 14px; line-height: 20px; font-weight: 400; border-radius: 999px;
+}
+.shared-header.shared-header.shared-header .nav__links a::after { display: none; }
+/* One wordmark per theme: dark letters on light, light letters on dark. */
+.shared-header.shared-header.shared-header .topbar__brand img.logo-on-dark,
+:root[data-theme="dark"] .shared-header.shared-header.shared-header .topbar__brand img.logo-on-light { display: none; }
+:root[data-theme="dark"] .shared-header.shared-header.shared-header .topbar__brand img.logo-on-dark { display: block; }
+.shared-header.shared-header.shared-header .theme-toggle {
+  box-sizing: border-box; display: inline-grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; padding: 0;
+  border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--panel); color: var(--muted); cursor: pointer;
+}
+.shared-header.shared-header.shared-header .theme-toggle:hover { color: var(--fg); border-color: var(--line-input); }
+.shared-header.shared-header.shared-header .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.shared-header.shared-header.shared-header .theme-toggle svg { width: 18px; height: 18px; }
+/* Current page: dark text over a short underline, as on the activity site's navigation. */
+.shared-header.shared-header.shared-header .topbar__nav a:is(.active, [aria-current="page"]) { border-radius: 0; background: none; color: var(--fg); font-weight: 600; box-shadow: inset 0 -2px 0 var(--fg); }
+.shared-header.shared-header.shared-header :is(.nav__actions, .topbar__user) {
+  display: flex; align-items: center; justify-content: flex-end; flex-wrap: nowrap;
+  gap: 12px; margin: 0; font-size: 14px; min-width: 0; grid-column: 3;
+}
+.shared-header.shared-header.shared-header .nav__account { max-width: none; font-size: 14px; }
+.shared-header.shared-header.shared-header :is(.nav__actions, .topbar__user) > :is(.btn, .nav__login),
+.shared-header.shared-header.shared-header .nav__login {
+  box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+  height: 36px; min-height: 36px; padding: 8px 12px; font-size: 14px; line-height: 20px;
+  font-weight: 500; letter-spacing: 0; white-space: nowrap; text-decoration: none;
+}
+.shared-header.shared-header.shared-header .account-menu__trigger { box-sizing: border-box; height: 36px; padding: 8px 4px; font-size: 14px; line-height: 20px; }
+@media (max-width: 1100px) {
+  .shared-header.shared-header.shared-header { height: 105px; min-height: 105px; padding: 12px 18px; gap: 8px 12px; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 36px 36px; }
+  .shared-header.shared-header.shared-header :is(.nav__brand img, .topbar__brand img) { width: 116px; }
+  .shared-header.shared-header.shared-header :is(.nav__actions, .topbar__user) { grid-column: 2; grid-row: 1; gap: 8px; }
+  .shared-header.shared-header.shared-header :is(.nav__links, .topbar__nav) { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; gap: 8px; }
+}
+@media (max-width: 360px) {
+  .shared-header.shared-header.shared-header { padding-left: 12px; padding-right: 12px; }
+  .shared-header.shared-header.shared-header :is(.nav__brand img, .topbar__brand img) { width: 104px; }
+  .shared-header.shared-header.shared-header .account-menu__trigger { max-width: 64px; }
+}

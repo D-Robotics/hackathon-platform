@@ -1,0 +1,5 @@
+.ui .registration-head-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ui .registration-head-actions .btn{white-space:nowrap}
+.ui .registration-head-actions p{flex-basis:100%;margin:0;font-size:13px}
+@media(max-width:640px){.ui .registration-head-actions{width:100%;gap:10px}.ui .registration-head-actions .btn{font-size:14px;padding:9px 14px}}
+@media(max-width:640px){.ui .registration-workspace .workspace-next h2{font-size:22px;line-height:1.4;letter-spacing:-.02em;text-wrap:balance}}

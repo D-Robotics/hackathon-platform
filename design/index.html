@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hackathon 设计规范</title>
+  <link rel="icon" type="image/svg+xml" href="../services/web/src/assets/mark.svg" />
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="platform.css" />
+  <style>
+    /* 只用于本规范页的排版，不属于组件库 */
+    .guide { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
+    .guide__side { position: sticky; top: 0; height: 100vh; padding: 28px 24px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 28px; }
+    .guide__side img { height: 20px; width: auto; display: block; }
+    .guide__side nav { display: grid; gap: 2px; }
+    .guide__side nav a { padding: 6px 10px; border-radius: var(--radius); color: var(--muted); text-decoration: none; font-size: var(--text-sm); }
+    .guide__side nav a:hover { color: var(--fg); background: var(--panel); }
+    .guide__side nav a span { font-family: var(--font-mono); font-size: 11px; color: var(--dim); margin-right: 8px; }
+    .guide__side .ver { margin-top: auto; font-family: var(--font-mono); font-size: 11px; color: var(--dim); line-height: 1.7; }
+    .guide__main { padding: 56px clamp(20px, 5vw, 72px) 120px; max-width: 1200px; }
+    .g-hero { padding-bottom: 48px; border-bottom: 1px solid var(--line); }
+    .g-hero h1 { font-size: clamp(36px, 5vw, 64px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; margin-top: 16px; }
+    .g-hero h1 .dot { color: var(--accent); }
+    .g-hero p { margin-top: 16px; max-width: 640px; }
+    .g-sec { padding: 64px 0 0; scroll-margin-top: 24px; }
+    .g-sec > header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 28px; }
+    .g-sec > header .no { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+    .g-sec > header h2 { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.02em; }
+    .g-sec > header p { color: var(--muted); font-size: var(--text-sm); margin-left: auto; max-width: 420px; text-align: right; }
+    .g-sub { font-size: var(--text-xs); font-family: var(--font-mono); color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin: 32px 0 14px; }
+    .grid { display: grid; gap: 16px; }
+    .grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .principle { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); display: grid; gap: 10px; align-content: start; }
+    .principle b { font-family: var(--font-mono); font-size: 11px; color: var(--accent); }
+    .principle h3 { font-size: var(--text-md); font-weight: 700; }
+    .principle p { font-size: var(--text-sm); color: var(--muted); }
+
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .swatch { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--panel); }
+    .swatch i { display: block; height: 72px; border-bottom: 1px solid var(--line); }
+    .swatch div { padding: 10px 12px; display: grid; gap: 2px; }
+    .swatch b { font-size: var(--text-sm); }
+    .swatch code { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+    .swatch span { font-size: 11px; color: var(--dim); }
+
+    .type-row { display: grid; grid-template-columns: 140px 1fr; gap: 24px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .type-row code { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+    .spaces { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px; }
+    .spaces div { display: grid; gap: 8px; justify-items: center; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+    .spaces i { display: block; background: var(--accent-soft); border: 1px solid rgba(255, 60, 0, 0.4); }
+    .radii { display: flex; gap: 20px; }
+    .radii div { width: 120px; height: 72px; display: grid; place-items: center; border: 1px solid var(--line-strong); background: var(--panel); font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+    .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .specimen { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); }
+    .note { font-size: var(--text-xs); color: var(--muted); margin-top: 12px; }
+
+    /* 示例页面外框 */
+    .frame { border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; background: var(--bg); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5); }
+    .frame__bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #161616; border-bottom: 1px solid var(--line); }
+    .frame__bar i { width: 10px; height: 10px; border-radius: 50%; background: #2a2a2a; }
+    .frame__bar code { margin-left: 10px; font-family: var(--font-mono); font-size: 11px; color: var(--dim); }
+    .frame__body { padding: 32px clamp(16px, 4vw, 40px) 40px; }
+    .example-caption { display: flex; gap: 12px; align-items: baseline; margin: 48px 0 14px; }
+    .example-caption b { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+    .example-caption h3 { font-size: var(--text-md); font-weight: 700; white-space: nowrap; }
+    .example-caption p { font-size: var(--text-sm); color: var(--muted); }
+
+    .apply { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; }
+    .apply__form { display: grid; gap: 22px; }
+    .apply__actions { display: flex; align-items: center; gap: 12px; padding-top: 8px; border-top: 1px solid var(--line); margin-top: 6px; padding-top: 20px; }
+    .apply__actions .saved { font-size: var(--text-xs); color: var(--muted); margin-right: auto; }
+    .apply__actions .saved b { color: var(--ok); font-weight: 600; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .status { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; }
+    .status__main { display: grid; gap: 18px; align-content: start; }
+    .status__cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .compare { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+    .compare th, .compare td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .compare th { font-size: var(--text-xs); color: var(--muted); font-weight: 500; }
+    .compare td:first-child { color: var(--muted); white-space: nowrap; }
+
+    .inv td:nth-child(1) code { font-family: var(--font-mono); font-size: 12px; }
+    .inv td:nth-child(2) { color: var(--fg); }
+    .inv .why { color: var(--muted); font-size: var(--text-xs); margin-top: 4px; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: var(--radius-pill); font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .tag--p1 { background: var(--accent); color: #fff; }
+    .tag--p2 { background: var(--panel-2); color: var(--fg); border: 1px solid var(--line-strong); }
+    .tag--cut { background: var(--danger-soft); color: var(--danger); }
+    .tag--int { background: var(--info-soft); color: var(--info); }
+    .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: var(--text-xs); color: var(--muted); margin-bottom: 16px; }
+    .legend span { display: inline-flex; gap: 6px; align-items: center; }
+
+    @media (max-width: 1080px) {
+      .apply, .status { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .guide { grid-template-columns: minmax(0, 1fr); }
+      .guide__side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 16px; gap: 12px; }
+      .guide__side nav { grid-auto-flow: column; overflow-x: auto; }
+      .guide__side nav a { white-space: nowrap; }
+      .guide__side .ver { display: none; }
+      .guide__main { padding: 32px 16px 80px; }
+      .grid--3, .grid--2, .two { grid-template-columns: minmax(0, 1fr); }
+      .g-sec > header { flex-wrap: wrap; }
+      .g-sec > header p { margin-left: 0; text-align: left; }
+      .type-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+      .compare td:first-child { white-space: normal; }
+    }
+  </style>
+</head>
+<body class="ui">
+<div class="guide">
+  <aside class="guide__side">
+    <img src="../services/web/src/assets/mark.svg" alt="Hackathon Platform" />
+    <nav aria-label="规范目录">
+      <a href="#principles"><span>01</span>原则</a>
+      <a href="#color"><span>02</span>颜色</a>
+      <a href="#type"><span>03</span>字体与字号</a>
+      <a href="#space"><span>04</span>间距与圆角</a>
+      <a href="#components"><span>05</span>组件</a>
+      <a href="#examples"><span>06</span>示例页面</a>
+      <a href="#site-vs-platform"><span>07</span>官网与平台</a>
+      <a href="#pages"><span>08</span>第一期页面清单</a>
+    </nav>
+    <p class="ver">v0.1 · demo<br>design/tokens.css<br>design/platform.css</p>
+  </aside>
+
+  <main class="guide__main">
+    <header class="g-hero">
+      <span class="ui-eyebrow">Hackathon Platform · Design System</span>
+      <h1>一套视觉，<br>两种密度<span class="dot">.</span></h1>
+      <p class="ui-lead">官网负责让人想来，平台负责让人用得顺。两者共用同一套颜色、字体、圆角和组件；官网放大做展示，平台收紧做操作。</p>
+    </header>
+
+    <!-- 01 原则 -->
+    <section class="g-sec" id="principles">
+      <header><span class="no">01</span><h2>原则</h2></header>
+      <div class="grid grid--3">
+        <div class="principle"><b>同一品牌层</b><h3>只有一个橙红</h3><p>品牌色只用 #FF3C00，深色背景、文字色、字体、圆角全部来自 tokens.css。页面里不写死颜色。</p></div>
+        <div class="principle"><b>按用途分密度</b><h3>官网放大，平台收紧</h3><p>官网有 3D 首屏、大标题和滚动动效；平台是每天操作的工具，字号克制、动效最少、状态一眼可辨。</p></div>
+        <div class="principle"><b>正式内容</b><h3>不出现演示字样</h3><p>上线页面不出现"演示""测试入口""原型示例"。暂定信息标"暂定"，不确定的数字不写。</p></div>
+      </div>
+    </section>
+
+    <!-- 02 颜色 -->
+    <section class="g-sec" id="color">
+      <header><span class="no">02</span><h2>颜色</h2><p>深色是唯一主题。状态色只出现在平台的状态标签和提示里。</p></header>
+      <p class="g-sub">背景与文字</p>
+      <div class="swatches">
+        <div class="swatch"><i style="background:var(--bg)"></i><div><b>背景</b><code>--bg #0B0B0B</code><span>页面底色</span></div></div>
+        <div class="swatch"><i style="background:var(--bg-2)"></i><div><b>次级背景</b><code>--bg-2 #111111</code><span>输入框、分区</span></div></div>
+        <div class="swatch"><i style="background:var(--panel)"></i><div><b>面板</b><code>--panel #151515</code><span>卡片</span></div></div>
+        <div class="swatch"><i style="background:var(--panel-2)"></i><div><b>面板 2</b><code>--panel-2 #1B1B1B</code><span>选中、悬停</span></div></div>
+        <div class="swatch"><i style="background:var(--fg)"></i><div><b>文字</b><code>--fg #F4F1EC</code><span>正文、标题</span></div></div>
+        <div class="swatch"><i style="background:var(--muted)"></i><div><b>次要文字</b><code>--muted 56%</code><span>说明、标签</span></div></div>
+        <div class="swatch"><i style="background:var(--dim)"></i><div><b>弱化文字</b><code>--dim 36%</code><span>仅装饰性小字</span></div></div>
+        <div class="swatch"><i style="background:var(--line-strong)"></i><div><b>线条</b><code>--line / --line-strong</code><span>边框、分隔线</span></div></div>
+      </div>
+      <p class="g-sub">品牌与状态</p>
+      <div class="swatches">
+        <div class="swatch"><i style="background:var(--accent)"></i><div><b>品牌橙红</b><code>--accent #FF3C00</code><span>主按钮、重点、当前项</span></div></div>
+        <div class="swatch"><i style="background:var(--accent-soft)"></i><div><b>品牌浅底</b><code>--accent-soft</code><span>选中底色</span></div></div>
+        <div class="swatch"><i style="background:var(--ok)"></i><div><b>成功</b><code>--ok #3ECF8E</code><span>已确认、已保存</span></div></div>
+        <div class="swatch"><i style="background:var(--warn)"></i><div><b>等待</b><code>--warn #F5B83D</code><span>待审核、待处理</span></div></div>
+        <div class="swatch"><i style="background:var(--info)"></i><div><b>信息</b><code>--info #6FB1FF</code><span>审核中、提示</span></div></div>
+        <div class="swatch"><i style="background:var(--danger)"></i><div><b>错误</b><code>--danger #FF5A6E</code><span>校验错误、未通过</span></div></div>
+      </div>
+      <p class="note">错误色刻意偏粉，和品牌橙红拉开距离；错误提示同时带"!"标记和文字，不只靠颜色区分。</p>
+    </section>
+
+    <!-- 03 字体 -->
+    <section class="g-sec" id="type">
+      <header><span class="no">03</span><h2>字体与字号</h2><p>英文 Sora，中文用系统黑体（苹方、鸿蒙、微软雅黑、思源黑体），编号与数据用 JetBrains Mono。</p></header>
+      <div class="type-row"><code>--text-2xl 34 / 800</code><span class="ui-title">报名 Hackathon Platform</span></div>
+      <div class="type-row"><code>--text-xl 26 / 700</code><span class="ui-h2">你的申请已提交</span></div>
+      <div class="type-row"><code>--text-lg 20 / 700</code><span class="ui-h3">开发计划</span></div>
+      <div class="type-row"><code>--text-md 17</code><span class="ui-lead">提交后组织方会在 5 个工作日内完成初筛。</span></div>
+      <div class="type-row"><code>--text-base 15</code><span>正文和输入内容。一段说明文字保持在 40 个汉字左右一行，读起来最舒服。</span></div>
+      <div class="type-row"><code>--text-sm 13</code><span class="muted">表单标签、表格内容、按钮文字</span></div>
+      <div class="type-row"><code>mono 11–12</code><span class="ui-eyebrow">Step 02 / 04 · Robotics</span></div>
+      <p class="note">不再随页面加载 55 MB 的 Glow Sans 中文字体文件。若品牌确需 Glow Sans，只加载用到的字形子集。</p>
+    </section>
+
+    <!-- 04 间距与圆角 -->
+    <section class="g-sec" id="space">
+      <header><span class="no">04</span><h2>间距与圆角</h2><p>间距以 4px 为基准；面板和输入框 4px 圆角，按钮和标签用胶囊形，和官网一致。</p></header>
+      <div class="spaces">
+        <div><i style="width:4px;height:4px"></i>4</div><div><i style="width:8px;height:8px"></i>8</div><div><i style="width:12px;height:12px"></i>12</div><div><i style="width:16px;height:16px"></i>16</div><div><i style="width:24px;height:24px"></i>24</div><div><i style="width:32px;height:32px"></i>32</div><div><i style="width:48px;height:48px"></i>48</div><div><i style="width:64px;height:64px"></i>64</div>
+      </div>
+      <p class="g-sub">圆角</p>
+      <div class="radii"><div style="border-radius:var(--radius)">--radius 4px</div><div style="border-radius:var(--radius-pill)">--radius-pill</div></div>
+    </section>
+
+    <!-- 05 组件 -->
+    <section class="g-sec" id="components">
+      <header><span class="no">05</span><h2>组件</h2><p>平台页面只用这些组件拼装；需要新组件时先加到 platform.css。</p></header>
+
+      <p class="g-sub">按钮</p>
+      <div class="specimen">
+        <div class="demo-row">
+          <button class="btn btn--primary btn--lg">提交申请 <i class="arrow">↗</i></button>
+          <button class="btn btn--primary">保存并继续</button>
+          <button class="btn btn--ghost">上一步</button>
+          <button class="btn btn--quiet">稍后再填</button>
+          <button class="btn btn--danger">撤回申请</button>
+          <button class="btn btn--primary btn--sm">通过</button>
+          <button class="btn btn--primary" disabled>提交申请</button>
+        </div>
+        <p class="note">一屏只放一个主按钮（橙红）。破坏性操作用错误色描边，并二次确认。</p>
+      </div>
+
+      <p class="g-sub">表单</p>
+      <div class="specimen grid grid--2">
+        <label class="field"><span class="field__label">姓名<span class="req">*</span></span><input class="input" value="选手甲" /></label>
+        <label class="field field--invalid"><span class="field__label">手机号<span class="req">*</span></span><input class="input" value="1390000" /><span class="field__error">请输入 11 位手机号</span></label>
+        <label class="field"><span class="field__label">参赛方式</span><select class="select"><option>个人报名，录取后组队</option><option>已有团队</option></select><span class="field__hint">已有团队的每位成员也需分别申请</span></label>
+        <div class="field"><span class="field__label">技能方向</span>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" checked /><span>软件开发</span></label>
+            <label class="choice"><input type="checkbox" checked /><span>嵌入式</span></label>
+            <label class="choice"><input type="checkbox" /><span>机械结构</span></label>
+            <label class="choice"><input type="checkbox" /><span>算法</span></label>
+            <label class="choice"><input type="checkbox" /><span>设计</span></label>
+          </div>
+        </div>
+        <label class="field" style="grid-column:1/-1"><span class="field__label">现场新增量<span class="req">*</span></span><textarea class="textarea" placeholder="比赛三天内，你打算在现场新做出哪些部分？"></textarea><span class="field__count">0 / 2000</span></label>
+        <label class="check" style="grid-column:1/-1"><input type="checkbox" checked /><span>我已阅读并同意<a href="#">报名须知与个人信息处理说明</a></span></label>
+      </div>
+
+      <p class="g-sub">报名状态标签</p>
+      <div class="specimen">
+        <div class="demo-row">
+          <span class="badge badge--draft">草稿</span>
+          <span class="badge badge--pending">待初筛</span>
+          <span class="badge badge--review">精筛交流中</span>
+          <span class="badge badge--accepted">已录取 · 待确认</span>
+          <span class="badge badge--confirmed">已确认参赛</span>
+          <span class="badge badge--waitlist">候补</span>
+          <span class="badge badge--rejected">未通过</span>
+        </div>
+        <p class="note">对应后端状态：incomplete → pending → accepted / rejected → confirmed；"精筛交流中"和"候补"是第一期要补的状态。</p>
+      </div>
+
+      <p class="g-sub">提示</p>
+      <div class="grid grid--2">
+        <div class="alert alert--info"><span class="alert__icon">i</span><div><b>草稿会自动保存</b><p>换一台设备登录同一账号，可以继续填写。</p></div></div>
+        <div class="alert alert--ok"><span class="alert__icon">✓</span><div><b>申请已提交</b><p>结果会通过短信和站内通知告诉你。</p></div></div>
+        <div class="alert alert--warn"><span class="alert__icon">!</span><div><b>请在公告规定的期限内确认参赛</b><p>逾期未确认，名额会顺延给候补选手。</p></div></div>
+        <div class="alert alert--danger"><span class="alert__icon">!</span><div><b>提交失败</b><p>网络连接中断，内容已保存在草稿中，请稍后重试。</p></div></div>
+      </div>
+      <div class="demo-row" style="margin-top:16px"><span class="toast"><i>✓</i>已保存草稿</span></div>
+    </section>
+
+    <!-- 06 示例页面 -->
+    <section class="g-sec" id="examples">
+      <header><span class="no">06</span><h2>示例页面</h2><p>用上面的组件重做第一期的三个关键页面，内容为示意。</p></header>
+
+      <div class="example-caption"><b>A</b><h3>报名表</h3><p>四步表单，第二步；草稿自动保存，右侧是活动摘要。</p></div>
+      <div class="frame">
+        <div class="frame__bar"><i></i><i></i><i></i><code>example.com/hackathon/apply</code></div>
+        <div class="topbar">
+          <a class="topbar__brand" href="#"><img src="../services/web/src/assets/mark.svg" alt="Hackathon Platform" /><span>Hackathon Platform</span></a>
+          <nav class="topbar__nav"><a href="#" aria-current="page">我的报名</a><a href="#">活动介绍</a><a href="#">常见问题</a></nav>
+          <div class="topbar__user"><span class="muted">选手甲</span><span class="avatar">许</span></div>
+        </div>
+        <div class="frame__body">
+          <div class="apply">
+            <div class="apply__form">
+              <div>
+                <span class="ui-eyebrow">Step 02 / 04</span>
+                <h2 class="ui-title" style="margin-top:10px">你擅长什么，做过什么？</h2>
+                <p class="ui-lead" style="margin-top:8px">帮助我们了解你的基础，以便初筛和组队。</p>
+              </div>
+              <ol class="steps" style="--n:4;padding:0;margin:0"><li class="is-done"><span>基本资料</span></li><li class="is-current"><span>技能与经历</span></li><li><span>开发计划</span></li><li><span>确认提交</span></li></ol>
+              <div class="field"><span class="field__label">技能方向<span class="req">*</span></span>
+                <div class="choices">
+                  <label class="choice"><input type="checkbox" checked /><span>软件开发</span></label>
+                  <label class="choice"><input type="checkbox" checked /><span>嵌入式</span></label>
+                  <label class="choice"><input type="checkbox" /><span>机械结构</span></label>
+                  <label class="choice"><input type="checkbox" /><span>算法 / 模型</span></label>
+                  <label class="choice"><input type="checkbox" /><span>产品与设计</span></label>
+                </div>
+              </div>
+              <label class="field"><span class="field__label">相关经历<span class="req">*</span></span><textarea class="textarea">做过两年机器人社团的电控，用 ROS 2 写过一个移动底盘的导航。</textarea><span class="field__count">31 / 2000</span></label>
+              <label class="field field--invalid"><span class="field__label">赛前基础<span class="req">*</span></span><textarea class="textarea" placeholder="比赛前你已经具备或完成的部分"></textarea><span class="field__error">提交前需要填写赛前基础</span></label>
+              <div class="two">
+                <label class="field"><span class="field__label">参赛方式</span><select class="select"><option>个人报名，录取后组队</option></select></label>
+                <label class="field"><span class="field__label">到场安排</span><select class="select"><option>计划全程参加</option></select></label>
+              </div>
+              <div class="apply__actions">
+                <span class="saved"><b>●</b> 已自动保存 · 20:41</span>
+                <button class="btn btn--ghost">上一步</button>
+                <button class="btn btn--primary">保存并继续 <i class="arrow">→</i></button>
+              </div>
+            </div>
+            <aside class="card card--accent">
+              <span class="ui-eyebrow">Hackathon Platform</span>
+              <h3 class="ui-h3" style="margin:12px 0 16px">Hackathon Platform</h3>
+              <dl class="kv">
+                <dt>时间</dt><dd>待公布</dd>
+                <dt>地点</dt><dd>场地待公布</dd>
+                <dt>命题</dt><dd>开放创新项目</dd>
+                <dt>流程</dt><dd>初筛 → 一对一交流 → 录取 → 本人确认</dd>
+              </dl>
+              <p class="muted" style="font-size:var(--text-xs);margin-top:16px">设备分配与食宿安排以录取通知为准。</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-caption"><b>B</b><h3>我的报名</h3><p>选手登录后的首页；当前状态和下一步操作放在最显眼的位置。</p></div>
+      <div class="frame">
+        <div class="frame__bar"><i></i><i></i><i></i><code>example.com/hackathon/me</code></div>
+        <div class="topbar">
+          <a class="topbar__brand" href="#"><img src="../services/web/src/assets/mark.svg" alt="Hackathon Platform" /><span>Hackathon Platform</span></a>
+          <nav class="topbar__nav"><a href="#" aria-current="page">我的报名</a><a href="#">活动介绍</a><a href="#">常见问题</a></nav>
+          <div class="topbar__user"><span class="muted">选手甲</span><span class="avatar">许</span></div>
+        </div>
+        <div class="frame__body">
+          <div class="status">
+            <div class="status__main">
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="badge badge--accepted">已录取 · 待确认</span><span class="muted" style="font-size:var(--text-xs)">更新于 公告时间</span></div>
+              <h2 class="ui-title">恭喜，你已被录取。</h2>
+              <p class="ui-lead">请在公告规定的期限内确认参赛。确认后会开放组队和设备申请。</p>
+              <div class="alert alert--warn"><span class="alert__icon">!</span><div><b>还剩 4 天</b><p>逾期未确认，名额会顺延给候补选手。</p></div></div>
+              <div class="status__cta"><button class="btn btn--primary btn--lg">确认参赛 <i class="arrow">↗</i></button><button class="btn btn--ghost btn--lg">查看我的申请</button><button class="btn btn--quiet">无法参加</button></div>
+            </div>
+            <div class="card">
+              <div class="card__head"><b>报名进度</b><span class="mono muted" style="font-size:11px">hackathon-demo-0142</span></div>
+              <ol class="track">
+                <li class="is-done"><span class="track__dot">✓</span><div><b>提交申请</b><p>公告时间</p></div></li>
+                <li class="is-done"><span class="track__dot">✓</span><div><b>初筛通过</b><p>公告时间</p></div></li>
+                <li class="is-done"><span class="track__dot">✓</span><div><b>一对一交流</b><p>公告时间 · 已完成</p></div></li>
+                <li class="is-current"><span class="track__dot">4</span><div><b>确认参赛</b><p>截止 公告时间</p></div></li>
+                <li><span class="track__dot">5</span><div><b>组队与设备申请</b><p>确认后开放</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-caption"><b>C</b><h3>审核工作台</h3><p>运营使用；按状态分页签，表格紧凑，单条操作在行尾。</p></div>
+      <div class="frame">
+        <div class="frame__bar"><i></i><i></i><i></i><code>example.com/hackathon/admin/review</code></div>
+        <div class="topbar">
+          <a class="topbar__brand" href="#"><img src="../services/web/src/assets/mark.svg" alt="Hackathon Platform" /><span>组织方后台</span></a>
+          <nav class="topbar__nav"><a href="#" aria-current="page">报名审核</a><a href="#">选手</a><a href="#">通知</a><a href="#">导出</a></nav>
+          <div class="topbar__user"><span class="muted">运营 · 刘</span><span class="avatar">刘</span></div>
+        </div>
+        <div class="frame__body" style="padding-top:28px">
+          <div style="display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px">
+            <div><span class="ui-eyebrow">Review</span><h2 class="ui-h2" style="margin-top:6px">报名审核</h2></div>
+            <div class="demo-row"><button class="btn btn--ghost btn--sm">导出 CSV</button><button class="btn btn--primary btn--sm">批量发送通知</button></div>
+          </div>
+          <div class="card card--flush">
+            <div class="toolbar">
+              <div class="tabs" role="tablist"><button aria-selected="true">待初筛<em>38</em></button><button>精筛交流<em>12</em></button><button>已录取<em>64</em></button><button>候补<em>9</em></button><button>未通过<em>21</em></button></div>
+              <span class="toolbar__spacer"></span>
+              <input class="input" placeholder="搜索姓名、学校或手机号" />
+              <select class="select"><option>全部技能方向</option></select>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>申请人</th><th>技能方向</th><th>参赛方式</th><th>提交时间</th><th>状态</th><th class="actions">操作</th></tr></thead>
+                <tbody>
+                  <tr><td class="person"><b>选手甲</b><span>华东某高校 · 研二</span></td><td>软件开发、嵌入式</td><td>个人</td><td class="num">公告时间</td><td><span class="badge badge--pending">待初筛</span></td><td class="actions"><button class="btn btn--quiet btn--sm">查看</button><button class="btn btn--primary btn--sm">初筛通过</button></td></tr>
+                  <tr><td class="person"><b>选手乙</b><span>示例城市 · 硬件工程师</span></td><td>机械结构</td><td>已有团队</td><td class="num">公告时间</td><td><span class="badge badge--pending">待初筛</span></td><td class="actions"><button class="btn btn--quiet btn--sm">查看</button><button class="btn btn--primary btn--sm">初筛通过</button></td></tr>
+                  <tr><td class="person"><b>选手丙</b><span>示例城市 · 独立开发者</span></td><td>算法 / 模型</td><td>个人</td><td class="num">公告时间</td><td><span class="badge badge--pending">待初筛</span></td><td class="actions"><button class="btn btn--quiet btn--sm">查看</button><button class="btn btn--primary btn--sm">初筛通过</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-foot"><span>共 38 条 · 第 1 / 4 页</span><div class="demo-row"><button class="btn btn--ghost btn--sm">上一页</button><button class="btn btn--ghost btn--sm">下一页</button></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 官网与平台 -->
+    <section class="g-sec" id="site-vs-platform">
+      <header><span class="no">07</span><h2>官网与平台</h2><p>同一套变量，不同的版式密度。</p></header>
+      <div class="table-wrap">
+        <table class="compare">
+          <thead><tr><th></th><th>官网（首页）</th><th>平台（选手与运营页面）</th></tr></thead>
+          <tbody>
+            <tr><td>共用</td><td colspan="2">tokens.css：颜色、字体、圆角、间距；胶囊形按钮；品牌橙红只有一个</td></tr>
+            <tr><td>标题</td><td>clamp 放大到 80–200px，负字距</td><td>最大 34px，以清晰为主</td></tr>
+            <tr><td>动效</td><td>3D 首屏、滚动动画、自定义光标、颗粒噪点</td><td>只有悬停和焦点的过渡，尊重"减少动态效果"</td></tr>
+            <tr><td>密度</td><td>大留白，一屏一个信息</td><td>紧凑：表单、表格、状态标签</td></tr>
+            <tr><td>按钮</td><td>大尺寸，悬停有填充动画</td><td>40px 高，悬停只变色</td></tr>
+            <tr><td>状态色</td><td>不使用</td><td>成功、等待、信息、错误四种，只用于状态</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 08 页面清单 -->
+    <section class="g-sec" id="pages">
+      <header><span class="no">08</span><h2>第一期页面清单</h2><p>现有原型页面（demo/prototype-source）逐个取舍。第一期随 10/30 报名上线。</p></header>
+      <div class="legend"><span><i class="tag tag--p1">第一期</i>10/30 前重做</span><span><i class="tag tag--p2">第二期</i>11/28 开赛前</span><span><i class="tag tag--int">内部</i>只给运营或测试用</span><span><i class="tag tag--cut">删除</i>由其他页面替代</span></div>
+      <div class="table-wrap">
+        <table class="compare inv">
+          <thead><tr><th>现有页面</th><th>用途</th><th>决定</th><th>处理方式</th></tr></thead>
+          <tbody>
+            <tr><td><code>campaign/login.html</code></td><td>登录参赛工作台</td><td><span class="tag tag--p1">第一期</span></td><td>改为社区 SSO 登录入口<div class="why">去掉身份选择；登录后按报名状态跳转</div></td></tr>
+            <tr><td><code>apply.html</code><br><code>campaign-apply.html</code></td><td>报名表</td><td><span class="tag tag--p1">第一期</span></td><td>两份文件完全相同，合并为一个，按示例 A 重做<div class="why">去掉"报名须知（原型示例）"等文案</div></td></tr>
+            <tr><td><code>status-preview.html</code></td><td>当前账号与状态</td><td><span class="tag tag--p1">第一期</span></td><td>并入"我的报名"，按示例 B 重做</td></tr>
+            <tr><td><code>review.html</code></td><td>组织方审核</td><td><span class="tag tag--p1">第一期</span></td><td>按示例 C 重做<div class="why">补初筛 / 精筛、面谈记录、候补、批量通知</div></td></tr>
+            <tr><td><code>index.html</code></td><td>参赛工作台原型</td><td><span class="tag tag--p2">第二期</span></td><td>重做为选手首页，接入组队、作品、设备<div class="why">目前用浏览器本地存储模拟数据，不接后端</div></td></tr>
+            <tr><td><code>flow.html</code> · <code>project.html</code></td><td>组队、作品提交、评审</td><td><span class="tag tag--p2">第二期</span></td><td>用新组件重做，后端已就绪</td></tr>
+            <tr><td><code>hardware.html</code></td><td>设备借还与扫码</td><td><span class="tag tag--p2">第二期</span></td><td>用新组件重做；摄像头扫码需 HTTPS</td></tr>
+            <tr><td><code>printing.html</code></td><td>3D 打印需求</td><td><span class="tag tag--p2">第二期</span></td><td>用新组件重做</td></tr>
+            <tr><td><code>gallery.html</code></td><td>作品展厅</td><td><span class="tag tag--p2">第二期</span></td><td>赛后公开作品时上线</td></tr>
+            <tr><td><code>simulation.html</code></td><td>20 人流程演练</td><td><span class="tag tag--int">内部</span></td><td>只在测试环境保留，不对外</td></tr>
+            <tr><td><code>demo.html</code></td><td>多身份演示入口</td><td><span class="tag tag--int">内部</span></td><td>正式环境删除；测试环境保留用于验收</td></tr>
+            <tr><td><code>campaign/index.html</code></td><td>旧版活动宣传页</td><td><span class="tag tag--cut">删除</span></td><td>由官网 首页 替代</td></tr>
+            <tr><td><code>campaign/banners.html</code></td><td>主视觉与 Banner 展示</td><td><span class="tag tag--cut">删除</span></td><td>移到设计资料归档，不放在平台里</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">第一期共 4 个页面：登录、报名表、我的报名、审核工作台。录取通知需要先接入短信或邮件服务。</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

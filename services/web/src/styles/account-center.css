@@ -1,0 +1,57 @@
+.ui .page.account-page {max-width: 1200px; gap: 24px;}
+.account-identity {display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px 32px; padding: 20px 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px;}
+.account-person, .account-display, .account-id > div {display: flex; align-items: center; gap: 10px; min-width: 0;}
+.account-person {flex: 1 1 300px; gap: 16px;}
+.account-person > div {min-width: 0;}
+.account-person-icon {display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 14px; color: var(--accent-text); background: var(--accent-soft);}
+.account-person-icon svg {width: 25px; height: 25px;}
+.account-display h2 {margin: 0; font-size: 21px; line-height: 1.35; overflow-wrap: anywhere;}
+.account-person p, .account-id > span {color: var(--muted); font-size: 13px;}
+.account-person p {margin: 4px 0 0;}
+.account-id {max-width: 100%; min-width: 0;}
+.account-id code {overflow-wrap: anywhere; user-select: all; font-size: 14px;}
+.account-id small {color: var(--muted);}
+.account-edit, .account-copy {font: inherit; background: transparent; border: 0; color: var(--muted); cursor: pointer;}
+.account-edit, .account-copy {min-height: 32px; padding: 4px 7px; flex: none;}
+.account-edit svg, .account-signout svg {width: 16px; height: 16px;}
+.account-copy {color: var(--accent-text); font-size: 13px;}
+.ui .account-page .account-layout.following-columns {grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 24px;}
+.account-sections {display: grid; gap: 20px;}
+.ui .account-sections > .card {padding: 22px 24px; margin: 0;}
+.account-settings {flex-basis: 100%; display: flex; align-items: center; gap: 20px; border-top: 1px solid var(--line); padding-top: 16px;}
+.account-settings h2 {margin: 0; font-size: 15px;}
+.account-auth-link {display: flex; align-items: center; gap: 10px; padding: 6px 8px; color: var(--fg); text-decoration: none;}
+.account-auth-link > svg:first-child {color: var(--accent-text);}
+.account-auth-link strong, .account-auth-link small {display: block;}
+.account-auth-link small {color: var(--muted); font-size: 13px; margin-top: 2px;}
+.account-auth-link:hover strong, .account-gallery:hover, .account-copy:hover {text-decoration: underline;}
+.ui .account-page .account-signout {width: auto; min-height: 42px; padding: 8px 17px; margin-left: auto; gap: 8px; background: var(--danger-soft); border: 1px solid var(--danger); color: var(--danger);}
+.account-page #messages {scroll-margin-top: 85px;}
+.account-event {min-width: 0; padding: 22px 24px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px;}
+.account-event-head, .account-registration {display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;}
+.account-event-head h2 {margin: 0;}
+.account-gallery {display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 14px; text-decoration: none;}
+.account-registration {margin: 16px 0 10px; border-radius: 10px; padding: 16px; background: var(--accent-soft);}
+.account-registration span, .account-registration strong, .account-service strong, .account-service small {display: block;}
+.account-registration span, .account-service small {font-size: 13px; color: var(--muted);}
+.account-registration strong {font-size: 21px; margin-top: 4px;}
+.ui .account-page .account-registration .btn {width: auto; min-height: 40px;}
+.account-services {display: grid;}
+.ui .account-services .account-service {width: 100%; display: grid; grid-template-columns: 30px minmax(0, 1fr) 16px; gap: 12px; align-items: center; justify-content: stretch; padding: 14px 6px; color: var(--fg); border: 0; border-radius: 0; background: transparent; text-align: left; white-space: normal; line-height: 1.5;}
+.ui .account-services .account-service + .account-service {border-top: 1px solid var(--line);}
+.account-service small {font-weight: 400; margin-top: 1px;}
+.account-service > svg {color: var(--muted); justify-self: center;}
+.ui .account-services .account-service:hover {background: var(--control-hover);}
+@media (max-width: 800px) {
+  .ui .account-page .account-layout.following-columns {grid-template-columns: minmax(0, 1fr);}
+  .account-event, .ui .account-sections > .card, .account-identity {padding: 18px;}
+  .account-person {flex-basis: 100%;}
+  .account-id {width: 100%;}
+}
+@media (max-width: 640px) {
+  .account-settings {display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px;}
+  .account-settings h2 {grid-column: 1 / -1;}
+  .account-auth-link {padding: 6px 0;}
+  .account-auth-link > svg {display: none;}
+  .ui .account-page .account-signout {padding-inline: 10px;}
+}

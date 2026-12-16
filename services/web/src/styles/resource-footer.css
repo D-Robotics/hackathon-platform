@@ -1,0 +1,25 @@
+.resource-footer {grid-column:1/-1;display:grid;grid-template-columns:minmax(220px,1.7fr) repeat(3,minmax(0,1fr));gap:32px;margin-top:48px;padding:36px 0 16px;border-top:1px solid var(--line);text-align:left}
+.resource-footer__brand {display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.resource-footer__brand img {width:48px;height:48px}
+.resource-footer__brand>span {font-size:13px;line-height:1.7;color:var(--muted)}
+:root[data-theme=dark] .resource-footer__brand img {width:48px;height:48px}
+.resource-footer nav {display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;font-size:14px;line-height:1.7}
+.resource-footer nav h2 {margin:0 0 10px;font:inherit;font-weight:600;color:var(--fg)}
+.resource-footer a {color:var(--muted);text-decoration:none;padding:5px 0}
+.resource-footer a:hover {color:var(--accent-text);text-decoration:underline;text-underline-offset:4px}
+.resource-footer a:focus-visible {outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
+@media(max-width:760px){.resource-footer{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;margin-top:32px;padding-top:28px}.resource-footer__brand img{width:180px}.resource-footer a{min-height:44px;display:inline-flex;align-items:center}.resource-footer nav h2{margin-bottom:4px}}
+@media(max-width:420px){.resource-footer__brand img{width:148px}}
+@media print{.resource-footer{display:none}}
+.ui .page.page--management { padding-top:24px; }
+.ui .page--management>.page-head { gap:16px; margin-bottom:0; min-height:40px; align-items:center; }
+.ui .page--management>.page-head :is(.ui-title,.ui-h2) { font-size:24px; line-height:1.4; letter-spacing:-.02em; font-weight:600; }
+@media(max-width:640px){.ui .page--management>.page-head :is(.ui-title,.ui-h2){font-size:22px}}
+
+.resource-footer nav button {appearance:none;border:0;background:none;color:var(--muted);font:inherit;cursor:pointer;padding:5px 0;text-align:left}
+.resource-footer nav button:hover {color:var(--accent-text);text-decoration:underline;text-underline-offset:4px}
+.resource-footer nav button:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+.resource-footer__qr {display:flex;flex-direction:column;align-items:center;gap:20px;padding:12px;text-align:center}
+.resource-footer__qr img {width:220px;max-width:100%;height:auto;background:white;padding:12px;border-radius:12px}
+.resource-footer__qr p {color:var(--muted);margin:0}
+@media(max-width:760px){.resource-footer nav button{min-height:44px}}

@@ -1,0 +1,57 @@
+services:
+  mongo:
+    image: mongo:8.0
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    volumes:
+      - database:/data/db
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - |
+          try {
+            if (rs.status().myState !== 1) quit(1)
+          } catch (e) {
+            if (e.code !== 94) throw e
+            rs.initiate({_id:"rs0",members:[{_id:0,host:"mongo:27017"}]})
+            quit(1)
+          }
+      interval: 5s
+      timeout: 10s
+      retries: 30
+  backend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.backend
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      TRUST_PROXY_HOP: "1"
+      MONGODB_URI: mongodb://mongo:27017/hackathon?replicaSet=rs0
+      EVENT_SLUG: ${EVENT_SLUG:-hackathon-demo}
+      AUTH_ADAPTER_PATH: ${AUTH_ADAPTER_PATH:-}
+    volumes:
+      - attachments:/app/files
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:4190/api').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.web
+      args:
+        EVENT_SLUG: ${EVENT_SLUG:-hackathon-demo}
+        PUBLIC_PATH: ${PUBLIC_PATH:-}
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"
+volumes:
+  database:
+  attachments:

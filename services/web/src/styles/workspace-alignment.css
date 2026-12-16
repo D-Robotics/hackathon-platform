@@ -1,0 +1,133 @@
+/* Shared KV palette. Participant pages use the document as their scroll container. */
+:root:not([data-theme="dark"]) {--bg:#f7f8fa;--bg-2:#f2f4f7;--fg:#1a1d26;--muted:#60636b;--line:#e6e8eb;--ddc-kv:radial-gradient(70% 100% at 0% 100%,#ffd6bf 0%,#ffd6bf00 70%),radial-gradient(60% 90% at 100% 0%,#ded5fa 0%,#ded5fa00 75%),linear-gradient(115deg,#ffe6d0,#f9dfdf 45%,#f4dfee 70%,#e8e0fb)}
+body.ui{background-attachment:fixed}
+:root:not([data-theme="dark"]) body.ui{background:radial-gradient(ellipse 70% 360px at 8% 0%,#ff9a6a20,transparent 70%),radial-gradient(ellipse 60% 380px at 92% 0%,#c3a8ff26,transparent 70%),var(--bg)}
+:root:not([data-theme="dark"]) .ui .workspace-next,:root:not([data-theme="dark"]) .ui .event-ticket{background:var(--ddc-kv);color:#251c2e;border:0}
+:root:not([data-theme="dark"]) .ui .workspace-next h2,:root:not([data-theme="dark"]) .ui .workspace-next__label,:root:not([data-theme="dark"]) .ui .workspace-next__links a,:root:not([data-theme="dark"]) .ui .workspace-next__links a small,:root:not([data-theme="dark"]) .ui .event-ticket>span,:root:not([data-theme="dark"]) .ui .event-ticket p,:root:not([data-theme="dark"]) .ui .event-ticket__person span{color:#352336}
+.ui .workspace-next__links a{border-top-color:#35233620}.ui .event-ticket__person{border-top-color:#35233640}
+:root:not([data-theme="dark"]) .ui .event-ticket>.btn{background:#ffffffb8!important;color:#352336!important;border-color:#ffffff80!important}
+.ui .workspace-grid{gap:14px}.ui .workspace-card{padding:20px;min-height:175px}
+.ui .registration-workspace .status__cta:empty{display:none}
+.ui .registration-workspace .page-head{margin:0}
+.account-name-row{display:flex;align-items:center;justify-content:space-between;gap:16px}.account-name-row strong{display:block;margin-top:8px;overflow-wrap:anywhere}.account-name-row .btn{flex:none}.account-name-row svg{width:16px;height:16px}
+.account-layout{display:grid;grid-template-columns:minmax(300px,.85fr) minmax(0,1.4fr);gap:28px}
+.account-profile{display:flex;flex-direction:column;gap:20px}.account-profile>.card{margin:0;padding:24px}
+.account-profile>.card:first-child{border-top:4px solid #ff7640}.account-profile .avatar{width:52px;height:52px}:root:not([data-theme="dark"]) .account-profile .avatar{background:var(--ddc-kv);color:#352336}
+.account-page .page-head{margin:0}.account-page .page-head p{margin-top:10px}
+.ui .message-center{margin:0}.message-center .notifications__head{gap:18px}.message-center .notifications__head p{margin:7px 0 0;font-size:13px}.message-unread{font-size:12px;white-space:nowrap}:root:not([data-theme="dark"]) .message-unread{color:#a7360d}
+.ui .message-tools{padding:20px 24px 24px;display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:16px}.message-filters{display:flex;gap:10px}.ui .message-tools .btn{min-height:40px;padding:9px 16px;font-weight:500;line-height:1.5}:root:not([data-theme="dark"]) .ui .message-tools .btn:disabled{background:#f4f5f7;border-color:#e6e8eb;color:#737680}
+:root:not([data-theme="dark"]) .ui .message-filters .btn[aria-pressed=true]{background:#fff0e8;color:#a7360d;border-color:#f0b79e}
+.message-list{list-style:none;padding:0;margin:0}.message-list>li{display:flex;gap:16px;padding:24px;border-top:1px solid var(--line)}:root:not([data-theme="dark"]) .message-list>li.is-unread{background:#fffaf7}
+.message-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px}
+:root:not([data-theme="dark"]) .message-icon{background:#f2f4f7;color:#60636b}.message-icon svg{width:18px;height:18px}:root:not([data-theme="dark"]) .is-unread .message-icon{background:#ffeadf;color:#a7360d}
+.message-content{min-width:0;flex:1}.message-title{display:flex;justify-content:space-between;gap:16px;align-items:baseline}.message-title h3{font-size:15px;line-height:1.7;margin:0}.message-title>span{white-space:nowrap;font-size:11px}
+.ui .message-content>p{font-size:14px;line-height:1.9;margin:10px 0 14px;overflow-wrap:anywhere}
+/* A notice may show the topic group's QR (tap it to open community) and a link beside the text. */
+.message-qr{display:inline-block;margin:0 0 14px;border:1px solid var(--line);border-radius:10px;overflow:hidden;line-height:0}
+.message-qr img{display:block;width:148px;height:auto}
+.message-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+:root:not([data-theme="dark"]) .ui .message-content>p{color:#60636b}.message-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}.message-footer time{font-size:12px}:root:not([data-theme="dark"]) .message-footer time{color:var(--muted)}
+/* Hardware retains the original catalog flow and quantity/stock controls. */
+.ui .hardware-lab .stack.lab-catalog-layout{display:block}
+.ui .hardware-lab .lab-filters{position:static;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:16px;margin-bottom:20px;max-height:none;padding:0}
+.ui .hardware-lab .lab-chips{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;flex:1 1 100%}
+.ui .hardware-lab .lab-chips .chip{padding:8px 14px;min-height:38px;border-radius:999px}
+.ui .hardware-lab .lab-filter-meta,.ui .hardware-lab .lab-refresh{flex-direction:row;align-items:center;flex-wrap:wrap;gap:12px}.ui .hardware-lab .lab-filter-meta{flex:1;justify-content:space-between;font-size:12px}
+.ui .hardware-lab .lab-catalog-search{margin-bottom:18px}.ui .hardware-lab .model-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.ui .hardware-lab .lab-device{padding:20px;gap:12px;min-height:0}.ui .hardware-lab .lab-device-heading b{font-size:17px}.ui .hardware-lab .lab-device-details summary{padding:6px 0}
+/* Registration columns share document scroll; the shorter column follows on desktop. */
+.ui .registration-workspace .participation-flow{position:static;max-height:none;overflow:visible;scrollbar-gutter:auto}
+.ui .registration-workspace .overview-grid>div{min-width:0}
+.account-layout>div{min-width:0}
+/* application-1…4: only the step navigation sticks; the form scrolls with the page. */
+@media(min-width:801px){
+ .ui .application-editor .apply-navigation .apply__aside{padding:24px;border-radius:16px;margin-bottom:20px}
+ :root:not([data-theme="dark"]) .ui .application-editor .apply-navigation .apply__aside{background:var(--ddc-kv);color:#352336}
+ :root:not([data-theme="dark"]) .ui .application-editor .apply-navigation .apply__aside p,:root:not([data-theme="dark"]) .ui .application-editor .apply-navigation .apply__aside span{color:#352336}
+}
+@media(max-width:1100px){.account-layout{grid-template-columns:1fr}.ui .hardware-lab .model-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.ui .hardware-lab .model-grid{grid-template-columns:1fr}.ui .workspace-next{padding:24px}.ui .workspace-next__links{grid-template-columns:1fr}.ui .message-tools{padding:16px 18px 20px;gap:12px}.message-list>li{padding:20px 18px;gap:12px}.message-title{flex-wrap:wrap;gap:4px}.account-profile>.card{padding:20px}.ui .hardware-lab .lab-filter-meta{flex-basis:100%}.ui .hardware-lab .lab-device{padding:18px}.message-footer{flex-wrap:wrap}}
+.ui .registration-status{padding:32px;border-radius:16px;margin-bottom:24px}
+:root:not([data-theme="dark"]) .ui .registration-status{background:var(--ddc-kv);color:#352336}.registration-status__caption{font-size:11px;letter-spacing:1px}.ui .registration-status h2{font-size:28px;line-height:1.5;margin:20px 0 14px}:root:not([data-theme="dark"]) .ui .registration-status h2{color:#352336}.ui .registration-status>p{line-height:1.9}:root:not([data-theme="dark"]) .ui .registration-status>p{color:#352336}.ui .registration-status .status__cta{margin-top:28px}.registration-actions:has(.status__cta:empty){display:none}
+.ui .page.hardware-lab{gap:20px;padding-top:32px}.ui .hardware-lab>.page-head,.ui .hardware-lab>.lab-section-tabs{margin-bottom:0}
+.ui .hardware-lab .lab-filters .lab-catalog-search{flex:1 1 300px;max-width:360px;margin:0}.ui .hardware-lab .lab-filters .search{max-width:none;width:100%}
+.ui .hardware-lab .lab-chips{order:2;flex-basis:100%}.ui .hardware-lab .lab-filters .lab-filter-meta{font-size:12px;justify-content:flex-end;gap:16px}.ui .hardware-lab .lab-filters .lab-filter-meta>p{margin:0}.ui .hardware-lab .lab-refresh{font-size:11px;gap:8px}
+@media(max-width:800px){.ui .hardware-lab .lab-filters .lab-catalog-search{max-width:none;flex-basis:70%}.ui .hardware-lab .lab-filters .lab-filter-meta{order:3;justify-content:space-between;flex-basis:100%}.ui .hardware-lab .lab-chips{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:thin;padding-bottom:6px}.ui .hardware-lab .lab-chips .chip{flex-shrink:0}.ui .hardware-lab .lab-refresh>span{display:none}}
+.ui .page.hardware-lab{grid-template-columns:minmax(0,1fr)}
+.ui .hardware-lab>.lab-section-tabs,.ui .hardware-lab>div,.ui .hardware-lab .lab-chips,.ui .hardware-lab .lab-catalog-search{min-width:0}
+
+/* Quiet typography on the working surface; the homepage retains its display type. */
+.ui .registration-workspace .page-head .ui-title{font-weight:500;letter-spacing:-.02em;font-size:clamp(26px,2.6vw,36px)}
+.ui .workspace-next h2{font-family:var(--font-sans);font-size:clamp(24px,2.2vw,30px);font-weight:500;letter-spacing:-.02em;line-height:1.5;margin:14px 0 26px}
+.ui .workspace-next__links{gap:28px}
+.ui .workspace-next__links a{padding-top:18px;line-height:1.6;font-weight:500}
+.ui .workspace-next__links a small{font-weight:400;line-height:1.8;margin-top:6px}
+.ui .registration-workspace :is(.card__title,.workspace-card h3,.section-label){font-weight:500;letter-spacing:0}
+.ui .event-ticket>b{font-family:'Sora',var(--font-sans);font-weight:500;letter-spacing:-.04em;line-height:1.35}
+.ui .event-ticket__person strong{font-weight:500;line-height:1.6}
+.ui .event-ticket>.btn{margin-top:12px;min-height:42px}
+.ui .message-center .notifications__head{padding:24px 24px 20px;align-items:flex-start}
+.ui .message-center .notifications__head .card__title{font-weight:500}
+.ui .message-center .message-unread{padding-top:3px}
+@media(max-width:640px){.ui .workspace-next__links{gap:22px}.ui .message-center .notifications__head{padding:20px 18px 18px}}
+
+/* Shared working surfaces: typography and controls, without changing module layout. */
+.ui .page :is(h1,h2,h3),.ui .dialog :is(h2,h3){font-family:var(--font-sans);font-weight:500;letter-spacing:-.015em}
+.ui .page-head :is(.ui-title,.ui-h2){font-size:clamp(26px,2.6vw,36px);line-height:1.35}
+.ui .page :is(.card__title,.section-label),.ui .dialog .field__label{font-weight:500;letter-spacing:0}
+.ui :is(.page,.dialog) .btn{font-family:var(--font-sans);font-weight:500;font-size:14px;line-height:1.5;letter-spacing:0;min-height:40px;height:auto;padding:9px 18px}
+.ui :is(.page,.dialog) .btn--sm{min-height:36px;padding:7px 14px;font-size:13px}
+.ui :is(.page,.dialog) .btn--lg{min-height:48px;padding:12px 24px;font-size:16px}
+.ui :is(.page,.dialog) :is(.dialog__actions,.apply__actions,.review-actions,.review-preview__actions,.approval-panel__actions,.material-actions){gap:12px}
+.ui .page .row:has(>.btn),.ui .dialog .row:has(>.btn){gap:12px}
+.ui .page .toolbar{row-gap:16px;column-gap:16px}
+.ui .page .inline-add>.btn{flex-shrink:0}
+.ui .page :is(.tabs,.lab-section-tabs){column-gap:24px;row-gap:8px}
+.ui .page :is(.tabs,.lab-section-tabs)>button{font-family:var(--font-sans);font-weight:500}
+.ui .page .chip{font-family:var(--font-sans);font-weight:400}
+:root:not([data-theme="dark"]) .ui .page .chip[aria-pressed=true]{background:#fff0e8;border-color:#efc5b3;color:#a33510}
+:root:not([data-theme="dark"]) .ui .page .project-preview__cover{background:var(--ddc-kv);color:#352336}
+:root:not([data-theme="dark"]) .ui .page .project-preview__cover :is(span,b,small){color:#352336}
+.ui .page .project-preview__cover b{font-weight:500}
+:root:not([data-theme="dark"]) .ui .page .booth-badge{background:#fff0e8;border-color:#efc5b3;color:#a33510}
+:root:not([data-theme="dark"]) .ui .page .scan-desk-entry{background:var(--bg-2);border-color:var(--line)}
+:root:not([data-theme="dark"]) .ui .page .priority-card{border-color:var(--line);background:linear-gradient(130deg,#fff4ed,#fff 70%)}
+.ui .page .priority-card>b{font-weight:500}
+:root:not([data-theme="dark"]) .ui .page .priority-card>b{color:#a33510}
+@media(max-width:640px){.ui .page .toolbar{gap:12px}.ui .page :is(.tabs,.lab-section-tabs){column-gap:18px}}
+
+.ui .registration-workspace .following-columns{align-items:start}
+@media(min-width:801px){
+ .ui .registration-workspace .following-columns[data-following=left]>:first-child,
+ .ui .registration-workspace .following-columns[data-following=right]>:last-child{position:sticky;top:var(--following-top,112px);align-self:start}
+}
+/* The review pane shows four columns; hidden contact/date columns must not reserve width. */
+.ui .review-workspace .table{width:100%;min-width:440px}
+.ui .review-workspace .table colgroup{display:none}
+.ui .review-workspace .table th,.ui .review-workspace .table td{padding:16px 12px}
+.ui .review-workspace .table th:first-child{width:44px}
+.ui .review-workspace .table th:last-child{width:140px}
+.ui .review-workspace .table td:last-child .badge{max-width:none;white-space:nowrap}
+
+
+/* Account uses the same document-scroll following behavior as registration. */
+.ui .account-layout.following-columns{align-items:start}
+.account-shortcuts{display:flex;flex-wrap:wrap;gap:12px}
+@media(min-width:801px){
+ .ui .account-layout.following-columns{grid-template-columns:minmax(300px,.85fr) minmax(0,1.4fr)}
+ .ui .account-layout.following-columns[data-following=left]>:first-child,
+ .ui .account-layout.following-columns[data-following=right]>:last-child{position:sticky;top:var(--following-top,112px);align-self:start}
+}
+.ui .participant-records--single{grid-template-columns:minmax(0,1fr)}
+.record-view-tabs{gap:12px;flex-wrap:wrap}
+.record-view-hint{margin:12px 0 20px;line-height:1.8}
+.request-notes{margin-top:8px;padding-top:12px;border-top:1px solid var(--line)}
+.request-notes dl{display:grid;gap:14px;margin:14px 0 0}
+.request-notes dt{font-weight:600;margin-bottom:4px}
+.request-notes dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}
+.request-notes small{display:block;margin-top:6px;color:var(--muted)}
+
+.loan-outcome-note{margin-top:10px;padding:12px 16px;border-left:3px solid var(--line);background:var(--surface);border-radius:0 8px 8px 0;max-width:72ch}
+.loan-outcome-note strong{font-size:13px}.loan-outcome-note p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}
+
+.loan-outcome-note--resolved{border-left-color:#39a57b}.loan-outcome-note--resolved>span{display:block;margin-top:6px}

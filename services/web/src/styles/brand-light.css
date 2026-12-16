@@ -1,0 +1,42 @@
+/* Adapted from 工作台全界面_官网视觉_; shared by live role views. */
+:root {--font-sans:'PingFang SC','HarmonyOS Sans SC','Microsoft YaHei',sans-serif}
+:root:not([data-theme="dark"]) {color-scheme:light;--bg:#f0f0f0;--bg-2:#f7f5f2;--panel:#fff;--panel-2:#f5f4f3;--fg:#141018;--muted:#66616a;--dim:#76717a;--line:rgba(20,16,24,.1);--line-strong:rgba(20,16,24,.22);--control-bg:#fff;--control-hover:#f3f1ef;--accent:#cc3b0d;--accent-hover:#d83f0c;--accent-soft:#fff0e8;--ok:#137b59;--ok-soft:#e5f4ee;--warn:#96600b;--warn-soft:#fff3d8;--danger:#bd2348;--danger-soft:#fcebf0;--info:#245fa5;--info-soft:#eaf2fc;--radius:14px;--shadow:0 4px 16px rgba(20,16,24,.05)}
+:root:not([data-theme="dark"]) html {color-scheme:light;background:var(--bg)}
+body.ui {background-attachment:fixed}
+:root:not([data-theme="dark"]) body.ui {background:radial-gradient(ellipse 70% 420px at 8% 0%,#fb6e2a22,transparent 65%),radial-gradient(ellipse 55% 400px at 92% 0%,#b28bfa26,transparent 65%),var(--bg);color:var(--fg)}
+.ui .btn {font-weight:500;letter-spacing:0;border-radius:999px;transition:background .18s,box-shadow .18s}
+:root:not([data-theme="dark"]) .ui .btn {box-shadow:none}
+:root:not([data-theme="dark"]) .ui .btn--primary {background:linear-gradient(135deg,#ce3e10,#bd3108);color:#fff;border-color:transparent;box-shadow:0 4px 12px #f04b1520}
+:root:not([data-theme="dark"]) .ui .btn--primary:hover:not(:disabled) {background:#d83f0c;box-shadow:0 6px 16px #f04b1526}
+:root:not([data-theme="dark"]) .ui .page .btn--quiet,:root:not([data-theme="dark"]) .ui .page .btn--ghost,:root:not([data-theme="dark"]) .ui .dialog .btn--quiet,:root:not([data-theme="dark"]) .ui .dialog .btn--ghost {background:#fff;border-color:var(--line-strong);color:var(--fg)}
+:root:not([data-theme="dark"]) .ui .page .btn--quiet:hover:not(:disabled),:root:not([data-theme="dark"]) .ui .page .btn--ghost:hover:not(:disabled),:root:not([data-theme="dark"]) .ui .dialog .btn--quiet:hover:not(:disabled),:root:not([data-theme="dark"]) .ui .dialog .btn--ghost:hover:not(:disabled) {background:var(--bg-2);border-color:#aaa}
+.ui .card,.ui .participant-ui .card {border-radius:14px}
+:root:not([data-theme="dark"]) .ui .card,:root:not([data-theme="dark"]) .ui .participant-ui .card {background:#fff;border:1px solid var(--line);box-shadow:none}
+.ui .card::before,.ui .card::after {display:none}
+.ui .card:hover {transform:none}
+:root:not([data-theme="dark"]) .ui .card:hover {box-shadow:0 4px 18px #14101806}
+:root:not([data-theme="dark"]) .ui .input,:root:not([data-theme="dark"]) .ui .select,:root:not([data-theme="dark"]) .ui .textarea {background:#fff;color:var(--fg);border-color:var(--line-strong)}
+:root:not([data-theme="dark"]) .ui .input::placeholder,:root:not([data-theme="dark"]) .ui .textarea::placeholder {color:#817b85}
+:root:not([data-theme="dark"]) .ui .table thead,:root:not([data-theme="dark"]) .ui table thead {background:var(--bg-2)}
+:root:not([data-theme="dark"]) .ui .table tbody tr:hover,:root:not([data-theme="dark"]) .ui table tbody tr:hover {background:#fff7f2}
+:root:not([data-theme="dark"]) .ui .dialog {background:#fff;color:var(--fg);box-shadow:0 24px 80px #14101830}
+:root:not([data-theme="dark"]) .ui .account-menu__panel {background:#fff;color:var(--fg);border-color:var(--line);box-shadow:0 12px 36px #14101815}
+:root:not([data-theme="dark"]) .ui .account-menu__panel a,:root:not([data-theme="dark"]) .ui .account-menu__panel button {color:var(--fg);background:var(--bg-2)}
+:root:not([data-theme="dark"]) .ui .participant-ui .next-actions {background:#fff;color:var(--fg)}
+.ui .page-head h1 {letter-spacing:-.6px}
+.ui .badge {font-weight:500}
+.ui .progress,.ui progress {accent-color:var(--accent)}
+:focus-visible {outline-offset:3px}
+:root:not([data-theme="dark"]) :focus-visible {outline:2px solid var(--accent)}
+@media(max-width:640px){.ui .topbar.shared-header{padding-inline:16px}.ui .page{padding-inline:20px}.ui .topbar__brand img{width:108px}}
+:root:not([data-theme="dark"]) .ui .participant-ui .btn:not(.btn--primary):not(.btn--danger),:root:not([data-theme="dark"]) .ui .participant-ui .flow-todo a {background:#fff;border-color:var(--line-strong);color:var(--fg)}
+:root:not([data-theme="dark"]) .ui .participant-ui .btn:not(.btn--primary):not(.btn--danger):hover:not(:disabled),:root:not([data-theme="dark"]) .ui .participant-ui .btn:not(.btn--primary):not(.btn--danger):focus-visible:not(:disabled),:root:not([data-theme="dark"]) .ui .participant-ui .flow-todo a:hover {background:var(--bg-2);border-color:#aaa}
+:root:not([data-theme="dark"]) .ui .participant-ui .btn--danger,:root:not([data-theme="dark"]) .ui .participant-ui .btn--danger:hover:not(:disabled) {background:var(--danger-soft);border-color:#bd234840;color:var(--danger)}
+.shared-header.shared-header.shared-header {font-family:var(--font-sans)}
+:root:not([data-theme="dark"]) .ui .account-menu,:root:not([data-theme="dark"]) .ui .account-menu__trigger {color:var(--fg)}
+:root:not([data-theme="dark"]) .ui .account-menu__id {color:var(--muted)}
+:root:not([data-theme="dark"]) .ui .signup-cta.btn {color:#fff!important;background:linear-gradient(135deg,#ce3e10,#bd3108)!important}
+
+/* Disabled controls stay readable; semantics and event guards still prevent actions. */
+.ui .btn:disabled,.ui .btn[aria-disabled="true"],.ui .page .btn:disabled,.ui .page .btn[aria-disabled="true"],.ui .dialog .btn:disabled,.ui .dialog .btn[aria-disabled="true"],.ui .quantity-stepper button:disabled,.ui .quantity-stepper input:disabled {opacity:1;cursor:not-allowed}
+:root:not([data-theme="dark"]) .ui .btn:disabled,:root:not([data-theme="dark"]) .ui .btn[aria-disabled="true"],:root:not([data-theme="dark"]) .ui .page .btn:disabled,:root:not([data-theme="dark"]) .ui .page .btn[aria-disabled="true"],:root:not([data-theme="dark"]) .ui .dialog .btn:disabled,:root:not([data-theme="dark"]) .ui .dialog .btn[aria-disabled="true"],:root:not([data-theme="dark"]) .ui .quantity-stepper button:disabled,:root:not([data-theme="dark"]) .ui .quantity-stepper input:disabled {background:#eeedef;color:#625d67;border-color:#d8d5da;box-shadow:none}

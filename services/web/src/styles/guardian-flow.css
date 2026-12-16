@@ -1,0 +1,33 @@
+.guardian-gate { max-width: 820px; }
+.guardian-gate__contact { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--panel); }
+.guardian-gate__contact p { margin: 0; color: var(--muted); line-height: 1.7; }
+.guardian-gate__contact .field { margin: 0; }
+.guardian-privacy-link { width: fit-content; justify-self: start; text-align: left; }
+.guardian-gate details { padding-top: 12px; border-top: 1px solid var(--line); }
+.guardian-gate details summary { cursor: pointer; }
+.guardian-gate details ul { padding-left: 22px; color: var(--muted); line-height: 1.8; }
+.guardian-admin .table td { vertical-align: middle; }
+.guardian-admin .table td:first-child { overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .guardian-gate__contact { padding: 16px; }
+  .ui .guardian-admin .table.table--stack tr { gap: 10px 16px; padding: 16px 8px; }
+  .ui .guardian-admin .table.table--stack td.guardian-action.is-empty { display: none; }
+  .ui .guardian-admin .table.table--stack td.guardian-action { grid-column: 1 / -1; }
+  .ui .guardian-admin .table.table--stack td.guardian-action::before { display: none; }
+  .guardian-admin .page-head { gap: 12px; }
+}
+
+.application-review-sections { display: flex; flex-wrap: wrap; gap: 10px; margin: -8px 0 24px; }
+.guardian-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+.guardian-toolbar > div:first-child { display: flex; align-items: baseline; gap: 12px; }
+.guardian-toolbar__filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.guardian-toolbar__filters .search { width: 260px; }
+.guardian-toolbar__filters .select { width: 140px; }
+.guardian-empty { margin: 0; padding: 32px 24px; text-align: center; }
+.guardian-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; padding: 16px 24px; border-top: 1px solid var(--line); }
+@media (max-width: 720px) {
+  .guardian-toolbar { padding: 16px; }
+  .guardian-toolbar__filters { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 8px; }
+  .guardian-toolbar__filters .search, .guardian-toolbar__filters .select { width: 100%; min-width: 0; }
+  .guardian-pagination { justify-content: center; padding: 16px; gap: 10px; }
+}

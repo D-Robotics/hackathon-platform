@@ -1,0 +1,43 @@
+/* A single page scroll, with module navigation and categories kept together. */
+.ui .hardware-lab .lab-workspace { display:grid;grid-template-columns:208px minmax(0,1fr);gap:28px;align-items:start; }
+.ui .hardware-lab .lab-sidebar { position:sticky;top:88px;min-width:0; }
+.ui .hardware-lab .lab-workspace-content { display:grid;gap:20px;min-width:0;align-content:start; }
+.ui .hardware-lab .lab-navigation-toggle { display:none; }
+.ui .hardware-lab .lab-sidebar .lab-section-tabs { display:flex;flex-direction:column;gap:4px;margin:0;padding:0 0 20px;border-bottom:1px solid var(--line);overflow:visible; }
+.ui .hardware-lab .lab-sidebar .lab-section-tabs button { display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:10px 12px;text-align:left;border:0;border-radius:8px;box-shadow:none;color:var(--muted);background:transparent; }
+.ui .hardware-lab .lab-sidebar .lab-section-tabs button[aria-selected=true] { color:var(--accent-text);background:var(--accent-soft);box-shadow:inset 3px 0 var(--accent); }
+.ui .hardware-lab .lab-sidebar .lab-section-tabs .count { margin:0;font-variant-numeric:tabular-nums; }
+.ui .hardware-lab .lab-sidebar-categories { padding-top:20px; }
+.ui .hardware-lab .lab-sidebar-categories h2 { margin:0 12px 12px;color:var(--muted);font-size:12px;font-weight:500; }
+.ui .hardware-lab .lab-sidebar .lab-chips { display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px;overflow:visible;order:0;padding:0; }
+.ui .hardware-lab .lab-sidebar .lab-chips .chip { flex:none;display:block;width:100%;min-height:40px;padding:9px 12px;border:1px solid transparent;border-radius:8px;text-align:left;white-space:normal; }
+.ui .hardware-lab .lab-sidebar .lab-chips .chip.active { background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-text); }
+.ui .hardware-lab .lab-sidebar button:hover { background:var(--panel-2); }
+.ui .hardware-lab .lab-filters { row-gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line); }
+.ui .hardware-lab .lab-filters .lab-catalog-search { flex:1 1 260px;max-width:none; }
+.ui .hardware-lab .lab-filters .lab-filter-meta { flex-basis:100%;justify-content:space-between; }
+.ui .participant-ui.hardware-lab .model-grid { grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:16px; }
+.ui .hardware-lab .lab-device { height:100%; }
+.ui .hardware-lab .lab-cart { margin:0; }
+@media (max-width:1200px) and (min-width:901px) {
+ .ui .hardware-lab .lab-workspace { grid-template-columns:184px minmax(0,1fr);gap:20px; }
+ .ui .participant-ui.hardware-lab .model-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:900px) {
+ .ui .hardware-lab .lab-workspace { grid-template-columns:minmax(0,1fr);gap:20px; }
+ .ui .hardware-lab .lab-sidebar { position:static; }
+ .ui .hardware-lab .lab-navigation-toggle { display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:48px;padding:12px 16px;border:1px solid var(--line-strong);border-radius:12px;background:var(--panel);color:var(--fg);text-align:left;font:inherit;font-size:14px;cursor:pointer; }
+ .ui .hardware-lab .lab-navigation-toggle > span:last-child { flex-shrink:0;color:var(--accent-text);font-size:12px; }
+ .ui .hardware-lab .lab-navigation-body { display:none; }
+ .ui .hardware-lab .lab-sidebar.is-open .lab-navigation-body { display:block;margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel); }
+ .ui .hardware-lab .lab-sidebar .lab-chips { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px; }
+ .ui .hardware-lab .lab-sidebar .lab-chips .chip { min-height:44px; }
+ .ui .participant-ui.hardware-lab .model-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:640px) {
+ .ui .participant-ui.hardware-lab .model-grid { grid-template-columns:minmax(0,1fr); }
+ .ui .hardware-lab .lab-filters .lab-catalog-search { flex-basis:100%; }
+}
+@media (min-width:901px) and (max-height:760px) {
+ .ui .hardware-lab .lab-sidebar { position:static; }
+}

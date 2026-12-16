@@ -1,0 +1,405 @@
+@media (max-width: 800px) {
+  .ui .page:is(:has(.checkin-progress), .participant-team, .hardware-lab, .exhibit-page, .submission-guide, .exhibit-project, .material-admin) {
+    padding: 14px 16px 36px;
+    row-gap: 0;
+
+    & > :where(:not(:last-child)) { margin-bottom: 12px; }
+  }
+
+  .ui .page:is(.participant-team, .hardware-lab, .material-admin) > .page-head {
+    margin-bottom: 10px;
+  }
+
+  .ui .page:is(.hardware-lab, .material-admin, :has(.checkin-progress)) > .page-head h1 {
+    font-size: 20px;
+  }
+
+  /* Check-in desk */
+  .ui .page:has(.checkin-progress) {
+    & > .page-head {
+      display: flex;
+      flex-flow: row nowrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    & .checkin-progress { margin: 0; font-size: 14px; }
+    & .checkin-progress b { font-size: 20px; }
+    & > section.card.stack-sm { padding: 14px; gap: 10px; margin-bottom: 12px; }
+    & .card__title { font-size: 15px; }
+    & .toolbar { padding: 10px 12px; }
+    & .search input { min-height: 38px; padding-block: 6px; }
+
+    & .table.table--stack {
+      display: block;
+      min-width: 0;
+      width: 100%;
+
+      & :is(colgroup, thead) { display: none; }
+      & tbody { display: block; }
+      & tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 4px 10px;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      & td { display: block; min-width: 0; padding: 0; border: 0; line-height: 1.3; }
+      & td[data-label]::before { display: none; content: none; }
+      & td.person { grid-area: 1 / 1; }
+      & td.person b { font-size: 15px; line-height: 1.3; }
+      & td.person span {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      & td[data-label="状态"] { grid-area: 1 / 2; justify-self: end; }
+      & td[data-label="手机号"] { grid-area: 2 / 1; font-size: 13px; color: var(--muted); }
+      & td[data-label="签到时间"] { grid-area: 3 / 1; font-size: 12px; color: var(--muted); }
+      & td.actions { grid-area: 2 / 2 / 4; place-self: center end; }
+      & td.actions .btn { width: auto; min-height: 36px; padding: 0 14px; font-size: 13px; white-space: nowrap; }
+    }
+  }
+
+  .ui .page:is(:has(.checkin-progress), .material-admin) .inline-add--wide {
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 8px;
+
+    & .input { flex: 1; min-width: 0; min-height: 40px; padding-block: 6px; }
+    & .btn { flex: none; width: auto; min-height: 40px; padding-block: 0; }
+  }
+
+  /* Match the specificity of the shared themed tab and toolbar rules. */
+  :root:root body.ui .page:is(:has(.checkin-progress), .material-admin) .toolbar:has(> .tabs) {
+    gap: 8px;
+  }
+
+  :root:root body.ui .page:has(.checkin-progress) .toolbar > .tabs > button,
+  :root:root body.ui .page.material-admin .material-toolbar > .tabs[aria-label="借还状态"] > button {
+    flex: none;
+    min-height: 32px;
+    padding: 4px 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  /* Judge and staff offers */
+  .ui .page:has(.invite-offer) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    min-height: calc(100dvh - 56px);
+    padding: 20px 16px 40px;
+
+    & .login {
+      display: grid;
+      gap: 16px;
+      width: min(100%, 420px);
+      margin: 0 auto;
+      padding: 24px 20px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    & .login__intro h1 { margin: 0; font-size: 22px; }
+    & .invite-offer { display: grid; gap: 10px; margin: 0; padding: 14px; background: var(--bg); border-radius: 12px; }
+    & .invite-offer dt { font-size: 12px; margin-bottom: 2px; }
+    & .invite-offer dd { font-size: 15px; font-weight: 500; margin: 0; overflow-wrap: anywhere; }
+    & .login .btn--primary { width: 100%; min-height: 44px; justify-content: center; font-size: 15px; }
+  }
+
+  /* Team roster and directory */
+  .ui .page.participant-team {
+    & .team-view-tabs { margin-bottom: 12px; }
+    & :is(.team-layout-v2, .member-grid) { gap: 12px; }
+    & .member-card { min-height: 0; padding: 12px 14px; }
+    & .member-card:not(.member-card--open) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px 8px;
+      align-content: center;
+    }
+
+    & .member-head { grid-area: 1 / 1; }
+    & .member-head .grow { min-width: 0; overflow-wrap: anywhere; }
+    & .member-card :is(.skill-tags, .member-foot) {
+      grid-column: 1;
+      margin: 0;
+      padding: 0 0 0 44px;
+      border: 0;
+      overflow-wrap: anywhere;
+    }
+
+    & .member-card > .btn {
+      grid-area: 1 / 2 / span 3;
+      place-self: center end;
+      width: auto;
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    & .team-hall :is(.hall-head, .inbox > .team-list-row) { padding: 12px 14px; }
+  }
+
+  /* Equipment catalog */
+  .ui .page.hardware-lab {
+    & .lab-workspace, & .stack.lab-catalog-layout:has(> .lab-filters) { gap: 12px; }
+    & .lab-navigation-toggle { min-height: 38px; padding: 8px 12px; }
+    & .lab-filters {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+      padding: 0 0 8px;
+    }
+
+    & .lab-filters .lab-catalog-search { min-width: 0; margin: 0; }
+    & .lab-catalog-search :is(.search, .input) { min-width: 0; }
+    & .lab-catalog-search .input { min-height: 38px; padding-block: 6px; }
+    & .lab-filters .lab-filter-meta { grid-column: 1 / -1; margin: 0; gap: 8px; }
+    & .lab-refresh .btn { min-height: 36px; width: auto; padding-block: 0; }
+    & .model-grid { gap: 12px; }
+    & .model-card.lab-device { padding: 14px; gap: 8px; min-height: 0; }
+    & .stock-meter__label { justify-content: flex-start; gap: 8px; margin-bottom: 4px; }
+    & .stock-meter__label strong { font-size: 20px; }
+    & .lab-device-details summary { padding-block: 4px; }
+    & .lab-request { padding-block: 6px; }
+    & .quantity-stepper { height: auto; }
+    & .quantity-stepper :is(button, input) { min-height: 40px; height: 40px; }
+    & .lab-device .row--end .btn { min-height: 40px; padding-block: 4px; }
+  }
+
+  /* Public gallery */
+  .ui .page.exhibit-page {
+    & .exhibit-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    & .exhibit-heading > div:first-child { display: contents; }
+    & .exhibit-heading__event { grid-area: 1 / 1 / auto / -1; margin: 0; }
+    & .exhibit-heading h1 { grid-area: 2 / 1; font-size: 22px; }
+    & .exhibit-heading__actions { grid-area: 2 / 2; width: auto; flex-direction: column; gap: 4px; }
+    & .exhibit-heading__actions .btn { width: auto; min-height: 36px; padding: 0 14px; font-size: 13.5px; }
+    & .exhibit-heading__intro { grid-column: 1 / -1; margin: 0; font-size: 14px; }
+    & .exhibit-toolbar { gap: 8px; margin-bottom: 12px; padding: 0 0 10px; }
+    & .exhibit-toolbar form { gap: 8px; }
+    & .exhibit-toolbar form :is(.btn, .input) { min-height: 38px; padding-block: 6px; }
+    & .exhibit-toolbar form .btn { width: auto; }
+    & .exhibit-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; min-width: 0; }
+    & .exhibit-filters button { flex: none; min-height: 32px; padding: 4px 12px; font-size: 13px; white-space: nowrap; }
+    & .exhibit-results { margin-bottom: 10px; }
+    & .gallery { gap: 12px; }
+    & .gallery .exhibit-cover:has(.exhibit-cover__empty) { height: 94px; }
+    & .gallery .exhibit-cover__empty { padding: 8px 14px; gap: 2px; }
+    & .gallery .exhibit-cover__empty b { font-size: 18px; }
+    & .exhibit-card__text { padding: 14px; gap: 6px; }
+    & .exhibit-card__summary { min-height: 0; }
+    & :is(.exhibit-card__tags, .exhibit-card__platforms):empty { display: none; }
+    & .exhibit-card__footer { margin-inline: 14px; padding-block: 8px; }
+  }
+
+  /* Lending desk */
+  .ui .page.material-admin {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: clip;
+    & > .card, & .material-toolbar { min-width: 0; max-width: 100%; }
+    & > .card > .toolbar:first-child, & .batch-lending__head, & .batch-lending__body { padding: 14px; }
+    & .batch-lending { margin-bottom: 12px; }
+    & :is(.batch-lending__head, .batch-lending__body, .batch-lending__scans, .batch-lending__foot) { gap: 10px; }
+    & .batch-lending__entitlements { padding: 10px 12px; font-size: 13px; line-height: 1.55; }
+    & .batch-queue__bulk { padding: 8px 12px; gap: 8px; }
+    & .batch-queue__bulk .btn { min-height: 36px; flex-shrink: 0; }
+    & .batch-queue > li { padding: 12px 0; gap: 8px; }
+    & .batch-queue__controls { gap: 10px 12px; justify-content: space-between; }
+    & .batch-queue__controls .check { min-height: 36px; display: inline-flex; align-items: center; gap: 6px; }
+    & .batch-queue__controls .check input { width: 20px; height: 20px; }
+    & .batch-queue__controls > .btn { min-height: 36px; padding-inline: 12px; }
+    & .batch-lending__foot { margin: 0; padding-top: 10px; border-top: 1px solid var(--line); }
+    & .batch-lending__foot .muted { flex-basis: 100%; line-height: 1.5; }
+    & .batch-lending__foot .toolbar__spacer { display: none; }
+    & .batch-lending__foot .btn { min-height: 44px; padding-block: 6px; }
+    & .batch-lending__foot .btn--primary { flex: 1 1 200px; justify-content: center; font-weight: 600; }
+    & .batch-lending__foot .btn:not(.btn--primary) { flex: 0 0 auto; }
+  }
+
+  /* Camera scanner modal on phones: generous viewfinder & thumb controls */
+  :root:root body.ui .dialog--modal.dialog--scanner {
+    width: calc(100vw - 16px);
+    max-width: calc(100vw - 16px);
+    max-height: calc(var(--visible-height, 100dvh) - 16px);
+    padding: 14px;
+  }
+  :root:root body.ui .dialog--scanner .scanner { max-height: 46dvh; min-height: 240px; }
+  :root:root body.ui .dialog--scanner .scanner-pill { min-height: 36px; padding: 6px 14px; font-size: 13px; }
+  :root:root body.ui .dialog--scanner .scanner-foot .btn { min-height: 42px; padding-inline: 18px; }
+
+  :root:root body.ui .page.material-admin .material-toolbar > .tabs[aria-label="借还状态"] {
+    display: flex;
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
+/* Hardware approval modal & requests list on phones */
+@media (max-width: 760px) {
+  :root:root body.ui .page.material-admin > .card > .toolbar > .tabs,
+  :root:root body.ui .page.material-admin .material-toolbar > .tabs {
+    display: flex;
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  :root:root body.ui .page.material-admin > .card > .toolbar > .tabs::-webkit-scrollbar,
+  :root:root body.ui .page.material-admin .material-toolbar > .tabs::-webkit-scrollbar { display: none; }
+  :root:root body.ui .page.material-admin > .card > .toolbar > .tabs button,
+  :root:root body.ui .page.material-admin .material-toolbar > .tabs button {
+    flex: 0 0 auto;
+    min-height: 36px;
+    padding: 0 12px;
+    white-space: nowrap;
+  }
+  :root:root body.ui .page.material-admin .material-toolbar { gap: 8px; padding: 10px 14px; }
+  :root:root body.ui .page.material-admin .material-toolbar .toolbar__spacer { display: none; }
+  :root:root body.ui .page.material-admin .material-toolbar .material-sort-btn { flex: 0 0 auto; min-height: 38px; padding: 0 12px; }
+  :root:root body.ui .page.material-admin .material-toolbar .search { flex: 1 1 160px; min-width: 0; }
+  :root:root body.ui .page.material-admin .material-toolbar .search .input { min-height: 38px; padding-block: 6px; }
+
+  /* Requests list cards: tight spacing + 3-line purpose preview (full text opens in modal) */
+  :root:root body.ui .page.material-admin .table.table--stack.material-requests-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    padding: 14px;
+  }
+  :root:root body.ui .page.material-admin .table.table--stack.material-requests-table td.person { grid-column: 1; grid-row: 1; }
+  :root:root body.ui .page.material-admin .table.table--stack.material-requests-table td[data-label="状态"] { grid-column: 2; grid-row: 1; align-self: start; }
+  :root:root body.ui .page.material-admin .table.table--stack.material-requests-table td[data-label="状态"]::before,
+  :root:root body.ui .page.material-admin .table.table--stack.material-requests-table td.person::before { display: none; }
+  :root:root body.ui .page.material-admin .table.table--stack.material-requests-table td:is(.admin-device-cell, .admin-purpose-cell, [data-label="提交时间"]) { grid-column: 1 / -1; }
+  :root:root body.ui .page.material-admin .table.table--stack.material-requests-table td[data-label="提交时间"] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 6px;
+    border-top: 1px dashed var(--line);
+    color: var(--muted);
+    font-size: 12px;
+  }
+  :root:root body.ui .page.material-admin .table.table--stack.material-requests-table td[data-label="提交时间"]::before { margin-bottom: 0; }
+  :root:root body.ui .page.material-admin .table.table--stack.material-requests-table td.admin-purpose-cell .clamp {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.5;
+  }
+
+  /* Approval modal on phones: full-width primary CTA + compact secondary row */
+  :root:root body.ui .dialog--modal.dialog--wide {
+    width: calc(100vw - 16px);
+    max-width: calc(100vw - 16px);
+    max-height: calc(var(--visible-height, 100dvh) - 16px);
+    padding: 14px 16px;
+  }
+  :root:root body.ui .dialog--wide .dialog__actions { gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+  :root:root body.ui .dialog--wide .dialog__actions > .btn--primary { flex: 1 1 100%; order: -1; min-height: 42px; }
+  :root:root body.ui .dialog--wide .dialog__actions > .btn:not(.btn--primary) { flex: 1 1 0; min-height: 38px; }
+
+  /* Approval modal device cards: 3-state segmented control + thumb-friendly stepper, zero overlap */
+  :root:root body.ui .dialog--wide .dialog__actions { gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); flex-direction: column; }
+  :root:root body.ui .dialog--wide .dialog__actions > .btn { width: 100%; flex: none; margin: 0; }
+  :root:root body.ui .dialog--wide .dialog__actions > .btn--primary,
+  :root:root body.ui .dialog--wide .dialog__actions > .btn--danger { order: -1; min-height: 44px; }
+  :root:root body.ui .dialog--wide .dialog__actions > .lab-reject-all-btn { min-height: 36px; border-color: transparent; font-size: 13px; }
+
+  :root:root body.ui .dialog .table.table--stack.lab-items thead { display: none; }
+  :root:root body.ui .dialog .table.table--stack.lab-items tbody { display: grid; gap: 10px; }
+  :root:root body.ui .dialog .table.table--stack.lab-items tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+  :root:root body.ui .dialog .table.table--stack.lab-items tr.is-approved-pick {
+    border-color: color-mix(in srgb, var(--accent-solid) 45%, transparent);
+    background: color-mix(in srgb, var(--accent-soft) 35%, var(--panel));
+  }
+  :root:root body.ui .dialog .table.table--stack.lab-items tr.is-rejected-pick {
+    border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+    background: color-mix(in srgb, var(--danger-soft) 30%, var(--panel));
+  }
+  :root:root body.ui .dialog .table.table--stack.lab-items td:first-child { grid-column: 1 / -1; }
+  :root:root body.ui .dialog .table.table--stack.lab-items td[data-label="申请数量"] { grid-column: 1; grid-row: 2; justify-content: flex-start; }
+  :root:root body.ui .dialog .table.table--stack.lab-items td[data-label="当前可借"] { grid-column: 2; grid-row: 2; justify-content: flex-end; }
+  :root:root body.ui .dialog .table.table--stack.lab-items td[data-label="提交时配额"] { grid-column: 1 / -1; grid-row: 3; justify-content: flex-start; }
+  :root:root body.ui .dialog .table.table--stack.lab-items td[data-label="申请数量"],
+  :root:root body.ui .dialog .table.table--stack.lab-items td[data-label="当前可借"],
+  :root:root body.ui .dialog .table.table--stack.lab-items td[data-label="提交时配额"] {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  :root:root body.ui .dialog .table.table--stack.lab-items td[data-label="本轮处理"],
+  :root:root body.ui .dialog .table.table--stack.lab-items td[data-label="进度"] {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding-top: 8px;
+    margin-top: 2px;
+    border-top: 1px dashed var(--line);
+  }
+  :root:root body.ui .dialog .table.table--stack.lab-items td[data-label="本轮处理"]::before { display: none; }
+  :root:root body.ui .dialog .table.table--stack.lab-items td[data-label]::before {
+    display: inline;
+    margin-bottom: 0;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  :root:root body.ui .dialog .table.table--stack.lab-items .lab-decision-cell {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  :root:root body.ui .dialog .table.table--stack.lab-items .lab-seg { flex: 1 1 180px; }
+  :root:root body.ui .dialog .table.table--stack.lab-items .lab-seg__btn { min-height: 36px; font-size: 13px; padding: 6px 8px; }
+  :root:root body.ui .dialog .table.table--stack.lab-items .lab-stepper__btn { width: 38px; height: 38px; font-size: 18px; }
+  :root:root body.ui .dialog .table.table--stack.lab-items .lab-stepper__input { width: 42px; height: 38px; min-height: 38px; font-size: 15px; }
+}

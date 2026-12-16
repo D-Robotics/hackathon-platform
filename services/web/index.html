@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <script>
+    // Restore the public address before the router reads the dev entry point.
+    if (location.pathname === '/dev/me/resources') {
+      history.replaceState(history.state, '', '/dev/resources' + location.search + location.hash)
+    }
+  </script>
+  <script>
+    // Apply a stored dark choice before the app paints; keep the key in step with src/lib/theme.js.
+    try { if (localStorage.getItem('ddc.theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch (e) {}
+  </script>
+  <title>Hackathon Platform</title>
+  <link rel="icon" type="image/svg+xml" href="/src/assets/mark.svg" />
+</head>
+<body class="ui">
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

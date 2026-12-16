@@ -1,0 +1,17 @@
+{
+  "version": "demo-v1",
+  "controllerName": "Hackathon Organising Committee",
+  "contact": "contact@example.com",
+  "terms": {
+    "privacyConsent": {
+      "title": "个人信息保护协议",
+      "shortTitle": "个人信息保护协议",
+      "markdown": "**我们收集的个人信息**\n\n1. 报名资料包括姓名、年龄段、联系方式和项目经历。\n2. 未成年选手还需提供监护人联系方式。\n\n**资料用途与管理**\n\n1. 组委会使用这些资料审核报名、联系选手并安排参赛。\n2. 如需查阅、更正或删除资料，请通过页面所列渠道联系组委会。\n\n**活动结束后，组委会将删除不再需要的报名资料。**"
+    },
+    "teamAuthorization": {
+      "title": "团队作品展示与宣传授权协议",
+      "shortTitle": "团队作品展示与宣传授权协议",
+      "markdown": "# 一、授权材料\n\n团队提交的作品名称、简介、封面和演示链接。\n\n# 二、使用目的\n\n介绍参赛项目，展示活动成果。\n\n# 三、传播渠道\n\n活动网站和公开作品展厅。\n\n# 四、使用方式\n\n组委会可展示材料并调整排版。\n\n# 五、第三方处理与提供\n\n公开材料可由访客查看。请勿提交私密信息。\n\n# 六、权利归属与许可性质\n\n权利归原权利人所有，授权为非独占许可。\n\n# 七、不侵权保证\n\n提交人应取得团队成员及相关权利人的同意。\n\n# 八、授权生效及授权期间\n\n自团队确认提交起至授权终止。\n\n# 九、处理请求\n\n如需更新或撤下作品，请联系 Hackathon Organising Committee（contact@example.com）。"
+    }
+  }
+}

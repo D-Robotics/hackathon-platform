@@ -1,0 +1,6 @@
+import {render, screen, fireEvent} from '@testing-library/react'
+import {expect,it,vi} from 'vitest'
+import {Modal,ActionButton} from '../src/components/ui'
+it('puts cancel before the primary action, and does not close while busy',()=>{const close=vi.fn();render(<Modal title="保存资料" busy onClose={close} actions={<button>保存</button>}><input aria-label="名称" /></Modal>);const buttons=screen.getByRole('dialog').querySelectorAll('.dialog__actions button');expect([...buttons].map(x=>x.textContent)).toEqual(['取消','保存']);expect(screen.getByRole('button',{name:'取消'})).toBeDisabled();fireEvent.click(screen.getByRole('button',{name:'取消'}));expect(close).not.toHaveBeenCalled()})
+it('keeps a close action for read-only dialogs',()=>{render(<Modal title="设备标签" onClose={()=>{}}>标签</Modal>);expect(screen.getByRole('button',{name:'关闭'})).toBeVisible()})
+it('keeps why an action is unavailable off the page, as a tooltip and the button description',()=>{render(<ActionButton reason="决赛已锁定">修改</ActionButton>);expect(screen.getByRole('button')).toBeDisabled();expect(screen.getByText('决赛已锁定')).toHaveClass('sr-only');expect(screen.getByRole('button').parentElement).toHaveAttribute('title','决赛已锁定');expect(screen.getByRole('button')).toHaveAccessibleDescription('决赛已锁定')})

@@ -1,0 +1,10 @@
+.rejection-mode { border: 0; padding: 0; margin: 0 0 20px; min-width: 0; display: grid; gap: 10px; }
+.rejection-mode legend { font-weight: 600; margin-bottom: 10px; }
+.rejection-mode__option { display: flex; align-items: flex-start; gap: 12px; border: 1px solid var(--line, #dfe3ed); padding: 14px 16px; border-radius: 12px; cursor: pointer; }
+.rejection-mode__option.is-selected { border-color: var(--accent-solid, #2511b3); background: var(--panel-2, #f3f1ff); }
+.rejection-mode__option:focus-within { outline: 2px solid var(--accent-solid, #2511b3); outline-offset: 2px; }
+.rejection-mode__option input { flex: 0 0 18px; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--accent-solid, #2511b3); }
+.rejection-mode__option span { min-width: 0; display: grid; gap: 5px; }
+.rejection-mode__option strong { font-size: 14px; line-height: 1.6; }
+.rejection-mode__option small { color: var(--muted, #667085); font-size: 13px; line-height: 1.6; }
+.rejection-mode:disabled .rejection-mode__option { cursor: default; opacity: .65; }

@@ -1,0 +1,259 @@
+{
+  "fields": [
+    {
+      "key": "ageGroup",
+      "label": "年龄段",
+      "max": 200,
+      "required": true,
+      "type": "select",
+      "options": [
+        "18 岁以下",
+        "18—30 岁",
+        "30 岁以上"
+      ],
+      "optionLabels": {
+        "未满 14 岁": "18 岁以下",
+        "14—17 岁": "18 岁以下"
+      }
+    },
+    {
+      "key": "guardianPhone",
+      "label": "监护人联系电话",
+      "max": 25,
+      "required": true,
+      "type": "text",
+      "when": {
+        "key": "ageGroup",
+        "values": [
+          "18 岁以下",
+          "未满 14 岁",
+          "14—17 岁"
+        ]
+      }
+    },
+    {
+      "key": "name",
+      "label": "真实姓名",
+      "max": 100,
+      "required": true,
+      "type": "text"
+    },
+    {
+      "key": "phone",
+      "label": "联系电话",
+      "max": 25,
+      "required": true,
+      "type": "text"
+    },
+    {
+      "key": "email",
+      "label": "邮箱",
+      "max": 254,
+      "required": true,
+      "type": "text"
+    },
+    {
+      "key": "org",
+      "label": "公司 / 学校",
+      "max": 200,
+      "required": false,
+      "type": "text"
+    },
+    {
+      "key": "position",
+      "label": "职位 / 专业",
+      "max": 200,
+      "required": false,
+      "type": "text"
+    },
+    {
+      "key": "skills",
+      "label": "技能方向",
+      "max": 200,
+      "required": true,
+      "type": "multi",
+      "options": [
+        "软件开发",
+        "硬件开发",
+        "嵌入式",
+        "算法 / 模型",
+        "机械结构",
+        "产品设计",
+        "视觉设计",
+        "其他"
+      ]
+    },
+    {
+      "key": "experience",
+      "label": "你做过什么项目？",
+      "max": 3000,
+      "required": true,
+      "type": "text"
+    },
+    {
+      "key": "link",
+      "label": "项目或作品链接",
+      "max": 2000,
+      "required": true,
+      "type": "text"
+    },
+    {
+      "key": "rdkUsage",
+      "label": "你用过开发板吗？",
+      "max": 200,
+      "required": true,
+      "type": "select",
+      "options": [
+        "还没用过",
+        "跑过示例或做过基础调试",
+        "用开发工具做过项目"
+      ],
+      "optionLabels": {
+        "还没用过": "没有用过",
+        "跑过示例或做过基础调试": "基础使用过",
+        "用开发工具做过项目": "实际做过项目",
+        "在多个项目中使用过开发工具": "实际做过项目"
+      }
+    },
+    {
+      "key": "roboticsExperience",
+      "label": "你做过机器人项目吗？",
+      "max": 200,
+      "required": true,
+      "type": "select",
+      "options": [
+        "还没做过",
+        "做过组装、调试或课程实验",
+        "参与完成过机器人项目"
+      ],
+      "optionLabels": {
+        "还没做过": "没有做过",
+        "做过组装、调试或课程实验": "基础实践过",
+        "参与完成过机器人项目": "实际做过项目",
+        "独立完成或主导过机器人项目": "实际做过项目"
+      }
+    },
+    {
+      "key": "team",
+      "label": "目前的组队情况",
+      "max": 200,
+      "required": true,
+      "type": "select",
+      "options": [
+        "寻找队友",
+        "已有意向伙伴",
+        "暂未决定"
+      ]
+    },
+    {
+      "key": "teamInfo",
+      "label": "已有意向伙伴：团队信息",
+      "max": 1000,
+      "required": true,
+      "type": "text",
+      "when": {
+        "key": "team",
+        "values": [
+          "已有意向伙伴"
+        ]
+      }
+    },
+    {
+      "key": "projectBasis",
+      "label": "是否已有项目？",
+      "max": 200,
+      "required": true,
+      "type": "select",
+      "options": [
+        "已有项目或半成品",
+        "暂无项目（从零开发或现场组队）"
+      ],
+      "optionLabels": {
+        "已有项目或半成品": "有，准备继续开发已有项目",
+        "暂无项目（从零开发或现场组队）": "暂时没有，想从零开始或现场组队"
+      }
+    },
+    {
+      "key": "projectPlan",
+      "label": "这次准备做什么项目？",
+      "max": 3000,
+      "required": true,
+      "type": "text",
+      "when": {
+        "key": "projectBasis",
+        "values": [
+          "已有项目或半成品"
+        ]
+      }
+    },
+    {
+      "key": "idea",
+      "label": "你想在黑客松做什么？",
+      "max": 3000,
+      "required": true,
+      "type": "text",
+      "when": {
+        "key": "projectBasis",
+        "values": [
+          "暂无项目（从零开发或现场组队）"
+        ]
+      }
+    },
+    {
+      "key": "hardwareNeeds",
+      "label": "你需要哪些硬件或技术支持？",
+      "max": 1000,
+      "required": true,
+      "type": "text",
+      "description": "清单内外的硬件、自带设备和技术支持都可以写；没有需求可填“无”，未确定可填“待组队后确认”。",
+      "placeholder": "需要的硬件：名称、数量、用途\n自带的硬件：\n需要的技术支持："
+    },
+    {
+      "key": "attendance",
+      "label": "能否全程参赛？",
+      "max": 200,
+      "required": true,
+      "type": "select",
+      "options": [
+        "计划全程参加",
+        "无法全程参加",
+        "需根据正式日程确认"
+      ],
+      "optionLabels": {
+        "计划全程参加": "可以全程参加",
+        "需根据正式日程确认": "还需确认时间"
+      }
+    },
+    {
+      "key": "attendanceReason",
+      "label": "参赛时间说明",
+      "max": 500,
+      "required": true,
+      "type": "text",
+      "when": {
+        "key": "attendance",
+        "values": [
+          "无法全程参加",
+          "需根据正式日程确认"
+        ]
+      }
+    },
+    {
+      "key": "source",
+      "label": "如何得知本次活动？",
+      "max": 200,
+      "required": false,
+      "type": "text"
+    },
+    {
+      "key": "privacyConsent",
+      "label": "个人信息保护协议",
+      "max": 200,
+      "required": true,
+      "type": "consent",
+      "options": [
+        "我已阅读并同意"
+      ]
+    }
+  ]
+}

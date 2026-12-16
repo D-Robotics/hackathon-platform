@@ -1,0 +1,189 @@
+
+.ui .judge-tasks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.ui .judge-tasks .judge-tasks__head,
+.ui .judge-tasks .judge-tasks__bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ui .judge-tasks .judge-tasks__head { gap: 12px; justify-content: space-between; }
+.ui .judge-tasks .judge-tasks__title { display: flex; align-items: center; gap: 8px; }
+.ui .judge-tasks h1 { margin: 0; }
+
+.ui .judge-tasks .judge-progress {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+  width: auto;
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.ui .judge-tasks .judge-progress > span { width: auto; white-space: nowrap; }
+.ui .judge-tasks .judge-progress__label,
+.ui .judge-tasks .judge-progress__sub { font-size: 12px; color: var(--muted); }
+.ui .judge-tasks .judge-progress__value b { font-size: 20px; line-height: 1; }
+.ui .judge-tasks .judge-progress__value span { font-size: 13px; color: var(--muted); }
+.ui .judge-tasks .judge-progress__sub { display: flex; align-items: center; gap: 8px; }
+.ui .judge-tasks .ov-bar { width: 72px; flex: 0 0 72px; }
+
+.ui .judge-tasks .judge-draft-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 7px 12px;
+  border: 1px solid #f5d08a;
+  border-radius: 10px;
+  background: #fff8eb;
+  color: #7a4b00;
+  font-size: 13px;
+  line-height: 1.35;
+}
+[data-theme="dark"] .judge-tasks .judge-draft-strip { border-color: #73582e; background: #302719; color: #f5d08a; }
+.ui .judge-tasks .judge-draft-strip > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui .judge-tasks .judge-draft-strip a { flex: none; color: inherit; font-weight: 600; text-decoration: underline; white-space: nowrap; }
+.ui .judge-tasks .toolbar { padding: 10px 14px; gap: 8px 12px; }
+.ui .judge-tasks .rules-disclosure { box-shadow: none; }
+.ui .judge-tasks .rules-disclosure summary { padding: 8px 14px; }
+
+.ui .judge-sheet { gap: 16px; }
+.ui .score-dimension .score-presets { gap: 6px; }
+
+@media (max-width: 800px) {
+  .ui .page:has(.judge-tasks) { padding: 16px 16px 40px; }
+  .ui .judge-tasks .judge-tasks__head { flex-wrap: nowrap; min-height: 42px; gap: 10px; }
+  .ui .judge-tasks h1 { font-size: 20px; line-height: 1.2; }
+  .ui .judge-tasks .judge-progress { padding: 6px 12px; gap: 8px; border-radius: 10px; }
+  .ui .judge-tasks .judge-progress__sub { font-size: 11px; }
+  .ui .judge-tasks .ov-bar { width: 42px; flex-basis: 42px; }
+  .ui .judge-tasks .judge-tasks__bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .ui .judge-tasks .judge-tasks__cta { width: 100%; min-height: 44px; padding: 8px 16px; justify-content: center; font-size: 15px; }
+  .ui .judge-tasks .judge-draft-strip { padding: 9px 12px; font-size: 13px; }
+  .ui .judge-tasks .toolbar { padding: 12px 14px; gap: 8px 10px; }
+  .ui .judge-tasks .toolbar .tabs { gap: 2px 4px; }
+  .ui .judge-tasks .toolbar button { min-height: 34px; padding: 4px 12px; font-size: 13px; }
+  .ui .judge-tasks .toolbar .check { min-height: 32px; font-size: 13px; }
+
+  .ui .page .judge-tasks .table.judge-table.table--stack {
+    display: block;
+    width: 100%;
+    min-width: 0;
+
+    thead { display: none; }
+    tbody { display: block; width: 100%; }
+    tr {
+      display: grid;
+      grid-template-columns: [booth] auto [team] auto [status] auto [score] minmax(0, 1fr) [action] auto;
+      grid-template-rows: auto auto;
+      gap: 5px 12px;
+      align-items: center;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    &.judge-table--no-booth tr {
+      grid-template-columns: [team] auto [status] auto [score] minmax(0, 1fr) [action] auto;
+    }
+    td { display: block; width: auto; min-width: 0; padding: 0; border: 0; }
+    td[data-label]::before { display: none; content: none; }
+    .clamp { display: none; }
+    td.judge-table__booth { grid-column: booth; grid-row: 1 / 3; }
+    .booth-badge--lg { min-width: 50px; max-width: 72px; padding: 7px 8px; gap: 0; font-size: 13.5px; border-radius: 10px; text-align: center; }
+    .booth-badge--lg .mono { font-size: inherit; white-space: normal; overflow-wrap: anywhere; }
+    td.person { grid-column: team / action; grid-row: 1; }
+    td.person b { display: block; font-size: 15px; line-height: 1.35; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    td[data-label="团队"], td[data-label="我的评分"] { grid-row: 2; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+    td[data-label="团队"] { grid-column: team; max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
+    td[data-label="状态"] { grid-column: status; grid-row: 2; }
+    td[data-label="状态"] .badge { min-height: 0; font-size: 11.5px; padding: 2px 8px; }
+    td[data-label="我的评分"] { grid-column: score; }
+    td.actions { grid-column: action; grid-row: 1 / 3; align-self: center; }
+    td.actions a { width: auto; min-height: 36px; margin: 0; padding: 0 14px; font-size: 13px; white-space: nowrap; }
+  }
+
+  .ui .page:has(.judge-layout) {
+    padding: 14px 16px 36px;
+
+    .page-head { margin-bottom: 12px; gap: 8px; }
+    .page-head h1 { font-size: 20px; line-height: 1.25; margin-top: 4px; }
+    .page-head .btn--sm { min-height: 34px; padding: 4px 12px; font-size: 13px; }
+    .judge-segments { margin-bottom: 12px; padding: 4px; border-radius: 12px; }
+    .judge-segments button { min-height: 38px; font-size: 14px; }
+    .judge-sheet { padding: 16px; gap: 14px; }
+    .judge-sheet .card__head { padding-bottom: 10px; margin-bottom: 0; }
+    .judge-sheet .score-total { font-size: 22px; }
+    .judge-sheet .textarea { min-height: 76px; }
+  }
+
+  .ui .score-dimension {
+    &:has(+ .score-dimension) { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .field {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 74px;
+      align-items: center;
+      gap: 4px 12px;
+    }
+    .field > .field__label { grid-area: 1 / 1; margin: 0; font-size: 14.5px; font-weight: 600; }
+    .field > input.input.num {
+      grid-area: 1 / 2;
+      width: 74px;
+      min-height: 38px;
+      padding: 4px 8px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .field > .field__hint,
+    .field > .field__error { grid-column: 1 / -1; margin: 0; font-size: 12px; }
+    .field > .field__hint { line-height: 1.35; color: var(--muted); }
+    .score-presets { margin-top: 8px; }
+    .score-presets button { min-height: 36px; padding: 4px 6px; font-size: 13px; }
+  }
+}
+
+@media (max-width: 640px) {
+  .ui .judge-tasks .judge-progress__label { display: none; }
+}
+
+.ui .judge-cover {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: zoom-in;
+}
+.ui .judge-cover img {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.judge-segments button { display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+.judge-platforms { margin-bottom:10px; }
+.judge-action-links { display:flex; gap:8px; flex-wrap:wrap; margin-block:14px 16px; }
+.judge-action-links .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+.judge-mobile-brief { display:none; }
+.judge-evidence-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px; }
+.judge-evidence-grid > div { padding:16px; border:1px solid var(--line); border-radius:var(--radius-md); background:var(--bg); }
+.judge-evidence-grid > div:first-child { border-color:var(--accent-line); background:var(--accent-soft); }
+.judge-evidence-grid small { display:inline-block; color:var(--accent-text); background:var(--panel); border:1px solid var(--accent-line); padding:2px 8px; border-radius:999px; font-size:11.5px; font-weight:600; }
+.judge-evidence-grid h3 { font-size:15px; margin:10px 0 6px; color:var(--fg); }
+.judge-evidence-grid p { margin:0; font-size:14px; line-height:1.7; color:var(--fg); white-space:pre-wrap; overflow-wrap:anywhere; }
+@media(max-width:800px) {
+ .judge-mobile-brief { display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px 8px; align-items:center; padding:12px 14px; border:1px solid var(--line); border-radius:var(--radius-md); background:var(--panel); }
+ .judge-mobile-brief p { grid-column:1/-1; margin:0; font-size:13.5px; line-height:1.55; color:var(--muted); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+ .judge-mobile-brief .btn { min-height:38px; padding-inline:12px; font-size:13px; justify-content:center; white-space:nowrap; }
+ .judge-mobile-brief > button:only-of-type:first-of-type:last-child { grid-column:1/-1; }
+ .judge-evidence-grid { grid-template-columns:minmax(0,1fr); gap:10px; }
+ .judge-evidence-grid > div { padding:14px; }
+ .judge-action-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .judge-action-links .btn--primary,.judge-action-links .btn:only-child,.judge-action-links .btn--primary + .btn:last-child { grid-column:1/-1; }
+ .judge-action-links .btn--primary { min-height:46px; font-size:15px; font-weight:600; }
+}

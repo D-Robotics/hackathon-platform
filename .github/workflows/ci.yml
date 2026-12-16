@@ -1,0 +1,44 @@
+name: Platform checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/junction/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit
+      - run: node tests/security/hardening.cjs
+      - run: node tests/ddc/public-results-fields.cjs
+      - run: node tests/auth-adapter.cjs
+      - run: node tests/ddc/legacy-rest-security.cjs
+      - run: node tests/ddc/legacy-graphql-transport.cjs
+      - run: npm audit --omit=dev --audit-level=high
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --no-audit
+      - run: npm test -- --maxWorkers=3
+      - run: npm run build
+      - run: npm audit --omit=dev --audit-level=high
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.24.3 git --config /repo/.gitleaks.toml --redact --verbose /repo

@@ -1,0 +1,19 @@
+/* Shared with the homepage, which does not load design/tokens.css: each colour keeps a light fallback. */
+.account-menu { position: relative; color: var(--fg, #1a1d26); font-size: 14px; text-align: left; }
+.account-menu__trigger { cursor: pointer; list-style: none; padding: 8px 4px; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-menu__trigger::-webkit-details-marker { display: none; }
+.account-menu__trigger:focus-visible { outline: 2px solid var(--accent, #ff5125); outline-offset: 3px; }
+.account-menu__panel { position: absolute; right: 0; top: 100%; z-index: 100; width: min(280px, calc(100vw - 32px)); box-sizing: border-box; padding: 18px; background: var(--panel, #fff); border: 1px solid var(--line, #e6e8eb); border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05), 0 14px 36px rgba(26, 29, 38, 0.1); display: flex; flex-direction: column; gap: 12px; }
+.account-menu:not([open]) .account-menu__panel { display: none; }
+.account-menu__id { color: var(--muted, #60636b); font-size: 12px; overflow-wrap: anywhere; }
+.account-menu__panel a, .account-menu__panel button { display: block; border: 1px solid var(--line-strong, #d3d6db); border-radius: 4px; padding: 10px 12px; color: var(--fg, #1a1d26); background: var(--panel, #fff); font: inherit; text-decoration: none; text-align: left; cursor: pointer; }
+.account-menu__panel a:hover, .account-menu__panel button:hover { background: var(--panel-2, #f2f4f7); }
+@media(max-width:600px) { .account-menu__trigger { max-width: 100px; } }
+
+.account-menu__identity { display: flex; gap: 8px; align-items: center; }
+.account-menu__identity .account-menu__id { flex: 1; min-width: 0; user-select: all; }
+.account-menu__panel .account-menu__copy { flex-shrink: 0; padding: 5px 9px; min-height: 32px; font-size: 12px; }
+.account-menu__panel [role=status]:empty { display: none; }
+.account-menu__panel > a, .account-menu__panel > button { box-sizing: border-box; min-height: 40px; line-height: 20px; padding: 9px 12px; }
+.account-menu__panel > [data-logout] { background: transparent; }
+@media(max-width:600px) { .account-menu__panel button, .account-menu__panel > a { min-height: 44px; } }

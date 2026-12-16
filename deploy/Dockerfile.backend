@@ -1,0 +1,10 @@
+FROM node:24-bookworm-slim
+WORKDIR /app/backend
+COPY services/junction/shared /app/shared
+COPY services/junction/backend/package*.json services/junction/backend/.npmrc ./
+RUN npm install --omit=dev --no-audit --no-fund && mkdir -p /app/files && chown node:node /app/files
+COPY services/junction/backend/ ./
+USER node
+ENV NODE_ENV=production PORT=4190 BIND_HOST=0.0.0.0 FILE_ROOT=/app/files
+EXPOSE 4190
+CMD ["node", "index.js"]

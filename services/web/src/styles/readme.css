@@ -1,0 +1,26 @@
+.readme-panel { min-width: 0; }
+.readme-head { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 12px; }
+.readme-head p { margin: 8px 0 0; }
+.readme-source { display: flex; gap: 16px; flex-wrap: wrap; overflow-wrap: anywhere; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.readme-body { color: var(--fg); line-height: 1.8; font-size: 15px; overflow-wrap: anywhere; min-width: 0; }
+.readme-body > :first-child { margin-top: 0; }
+.readme-body h1, .readme-body h2, .readme-body h3, .readme-body h4 { margin: 28px 0 12px; line-height: 1.4; scroll-margin-top: 100px; }
+.readme-body h1 { font-size: 27px; }.readme-body h2 { font-size: 22px; }.readme-body h3 { font-size: 18px; }
+.readme-body p, .readme-body ul, .readme-body ol { margin: 12px 0; }
+.readme-body ul, .readme-body ol { padding-left: 24px; }
+.readme-body ul { list-style: disc; }.readme-body ol { list-style: decimal; }
+.readme-body a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.readme-body img { max-width: 100%; height: auto; object-fit: contain; vertical-align: middle; }
+.readme-body pre { max-width: 100%; overflow-x: auto; padding: 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; line-height: 1.6; }
+.readme-body code { font-family: var(--font-mono, monospace); font-size: .88em; }
+.readme-body :not(pre) > code { padding: 2px 5px; background: var(--panel-2); border-radius: 4px; }
+.readme-body table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.readme-body th, .readme-body td { padding: 9px 12px; border: 1px solid var(--line); text-align: left; }
+.readme-body blockquote { border-left: 3px solid var(--accent); padding-left: 16px; margin: 16px 0; color: var(--muted); }
+.readme-body hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
+@media(max-width: 600px) { .readme-body { font-size: 14px; }.readme-body h1 { font-size: 23px; }.readme-body h2 { font-size: 20px; }.readme-body pre { padding: 12px; } }
+
+@media(max-width:640px) {
+ .readme-body [align="center"] img:is([width^="8"][width$="%"],[width^="9"][width$="%"],[width="100%"]) { width:100%; max-width:100%; }
+ .readme-body :is(table,pre) { border-radius:8px; overscroll-behavior-x:contain; }
+}

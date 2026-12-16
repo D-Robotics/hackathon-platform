@@ -1,0 +1,303 @@
+/* Hardware-specific layout only. Cards, tabs, tables, buttons and fields inherit
+ * design/platform.css; colors, type and spacing use the shared design tokens. */
+.lab-filters { display: grid; gap: var(--space-4); }
+.lab-filters__search { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.lab-filters__search > label:first-child { display: grid; gap: var(--space-2); flex: 1; max-width: 480px; font-size: var(--text-xs); }
+.lab-filters__search .check { white-space: nowrap; }
+.lab-categories { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.lab-categories span { font-family: var(--font-mono); font-size: var(--text-xs); opacity: .65; }
+.lab-filter-meta, .lab-refresh { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+.lab-filter-meta { border-top: 1px solid var(--line); padding-top: var(--space-3); }
+.lab-refresh { font-size: var(--text-xs); color: var(--muted); }
+.lab-device-details summary { cursor: pointer; list-style-position: inside; }
+
+.hardware-lab .model-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.lab-device { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.lab-device:hover { border-color: var(--line-strong); }
+.lab-device.is-picked { border-color: var(--accent); }
+.lab-device-heading { min-height: 64px; display: flex; flex-direction: column; gap: var(--space-1); }
+.lab-device-heading > .row { align-items: flex-start; flex-wrap: nowrap; }
+.lab-device-heading b { font-size: var(--text-md); line-height: 1.5; overflow-wrap: anywhere; }
+.lab-device-heading .badge { flex-shrink: 0; }
+.lab-category-label { font-size: var(--text-xs); color: var(--muted); }
+.lab-device-details { color: var(--muted); font-size: var(--text-xs); }
+.ui .lab-device-details p { margin-top: var(--space-2); }
+.lab-request { display: grid; gap: var(--space-3); margin-top: auto; padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.lab-request__quantity { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.lab-request__quantity > div:first-child { display: grid; gap: var(--space-1); }
+.lab-device > .row--end { margin-top: auto; }
+.lab-device > .row--end > .btn { width: 100%; }
+.lab-quota-note { display: block; margin-top: var(--space-2); padding-left: var(--space-3); border-left: 2px solid var(--warn); font-size: var(--text-xs); color: var(--warn); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.stock-meter { width: 100%; min-width: 0; padding: var(--space-2) 0 var(--space-1); }
+.stock-meter__label { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); margin-bottom: var(--space-2); }
+.stock-meter__label strong { font-size: var(--text-xl); font-weight: 600; font-variant-numeric: tabular-nums; }
+.stock-meter__label strong small { font-size: var(--text-xs); font-weight: 400; color: var(--muted); }
+.stock-meter__label > span { font-size: var(--text-xs); color: var(--muted); }
+.stock-meter progress { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: var(--space-1); border: none; border-radius: var(--radius-pill); background: var(--line); overflow: hidden; }
+.stock-meter progress::-webkit-progress-bar { background: var(--line); border-radius: var(--radius-pill); }
+.stock-meter progress::-webkit-progress-value { background: var(--accent); border-radius: var(--radius-pill); }
+.stock-meter progress::-moz-progress-bar { background: var(--accent); border-radius: var(--radius-pill); }
+
+.stock-meter__segments { display: flex; align-items: center; gap: 4px; min-height: 8px; }
+.stock-meter__unit { width: 14px; height: 4px; border-radius: var(--radius-pill); background: var(--accent); }
+.stock-meter__none { width: 32px; height: 4px; border-radius: var(--radius-pill); background: var(--line-strong); }
+.stock-meter--empty .stock-meter__label strong { color: var(--muted); }
+
+.quantity-stepper { display: flex; align-items: center; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg-2); }
+.quantity-stepper button { width: 40px; height: 40px; padding: 0; border: 0; border-radius: var(--radius); background: transparent; color: var(--fg); font: inherit; font-size: var(--text-lg); cursor: pointer; }
+.quantity-stepper button:hover:enabled { background: var(--panel-2); }
+.quantity-stepper button:disabled, .quantity-stepper input:disabled { opacity: .4; cursor: not-allowed; }
+.quantity-stepper input { appearance: textfield; -moz-appearance: textfield; width: 40px; min-width: 0; padding: 0; border: 0; background: transparent; text-align: center; color: var(--fg); font: inherit; font-size: var(--text-md); font-weight: 600; font-variant-numeric: tabular-nums; }
+.quantity-stepper input::-webkit-inner-spin-button, .quantity-stepper input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+.lab-cart { position: sticky; bottom: var(--space-4); z-index: 5; display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); padding: var(--space-4) var(--space-5); border: 1px solid var(--accent); border-radius: var(--radius); background: var(--panel); }
+.lab-cart b { font-variant-numeric: tabular-nums; }
+.lab-cart-items { list-style: none; margin: 0 0 var(--space-5); padding: 0; display: grid; }
+.lab-cart-items > li { display: grid; gap: var(--space-3); padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+.lab-cart-items__row { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+.lab-cart-items__row > div:first-child { display: grid; gap: var(--space-1); flex: 1; min-width: 0; }
+
+/* Keep wide inventory columns scrollable without replacing shared table styles. */
+.ui .material-admin > .card--flush { overflow: visible; }
+.material-admin .table { min-width: 900px; }
+.material-admin .table--fixed { min-width: 1100px; }
+.material-admin .material-assets-table { min-width: 1130px; }
+.material-admin .material-requests-table { min-width: 1000px; }
+.material-admin .card > .table-wrap > .table th,
+.material-admin .card > .table-wrap > .table td { padding-left: var(--space-4); padding-right: var(--space-4); }
+.material-admin .card > .table-wrap > .table th:first-child,
+.material-admin .card > .table-wrap > .table td:first-child { padding-left: var(--space-5); }
+.material-admin .card > .table-wrap > .table th:last-child,
+.material-admin .card > .table-wrap > .table td:last-child { padding-right: var(--space-5); }
+.material-admin .table td.admin-device-cell, .material-admin .table td.admin-purpose-cell { white-space: normal; overflow-wrap: anywhere; }
+.material-admin .table .actions--start { text-align: left; }
+.material-admin .table tr.is-muted td { color: var(--muted); }
+.material-admin .table td.danger { color: var(--danger); }
+.material-admin .material-toolbar { gap: var(--space-3); }
+.material-admin .material-toolbar .search { margin-left: auto; flex: 0 1 320px; min-width: 200px; max-width: 100%; }
+.material-admin .material-toolbar > .tabs { flex: 0 1 auto; min-width: 0; }
+.material-assets-table td.wrap { overflow-wrap: anywhere; }
+.material-admin .material-assets-table td:first-child,
+.material-admin .material-assets-table td:nth-child(5) { white-space: normal; overflow-wrap: anywhere; }
+/* Three buttons (查看标签, 取消预留, 借出) fit on one line; anything more wraps instead of being clipped. */
+.material-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: var(--space-2); }
+.material-admin .table .material-actions .btn + .btn { margin-left: 0; }
+.admin-list-total { white-space: nowrap; font-size: var(--text-xs); color: var(--muted); font-variant-numeric: tabular-nums; }
+.lab-flag { margin-left: var(--space-2); vertical-align: 1px; }
+/* Requests table: 超额 / 损坏 N / 丢失 N on one line under the devices, so the status column
+   keeps a single short badge. */
+.material-admin .table .cell-flag { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; line-height: 1; }
+.lab-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3) var(--space-5); margin: 0 0 var(--space-5); }
+.lab-facts > div { min-width: 0; }
+.lab-facts dt { font-size: var(--text-xs); color: var(--muted); margin-bottom: var(--space-1); }
+.lab-facts dd { margin: 0; font-size: var(--text-sm); overflow-wrap: anywhere; min-width: 0; }
+.lab-purpose { display: grid; gap: var(--space-2); padding: var(--space-4); margin-bottom: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); }
+.lab-purpose p { margin: 0; }
+.lab-items { min-width: 0; }
+.lab-items td, .lab-items th { padding-left: var(--space-3); padding-right: var(--space-3); }
+.model-edit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-5); }
+.model-edit__wide { grid-column: 1 / -1; }
+
+/* ---------- 连续扫码批量借还 (V13) ---------- */
+.batch-lending { margin-bottom: var(--space-4); }
+.batch-lending__head { flex-wrap: wrap; row-gap: 10px; }
+.batch-lending__body { padding: var(--space-4) var(--space-5); display: grid; gap: var(--space-3); }
+.batch-lending__scans { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.batch-lending__scans .field { margin-bottom: 0; }
+.batch-lending__flash { margin: 0; font-size: var(--text-xs); color: var(--info); }
+.batch-lending__entitlements { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); display: grid; gap: 4px; line-height: 1.55; }
+.batch-entitlement__wrap { display: grid; gap: 8px; }
+.batch-entitlement__list { display: grid; gap: 6px; }
+.batch-entitlement__item { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 4px 0; border-top: 1px dashed var(--line); }
+.batch-entitlement__item:first-child { border-top: 0; padding-top: 0; }
+.batch-entitlement__add { flex-shrink: 0; min-height: 32px; padding: 0 10px; }
+.checkout-nolabel-bar { margin: -6px 0 8px; display: flex; align-items: center; }
+.batch-queue__bulk { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); }
+.batch-lending__empty { margin: 0; }
+.batch-queue { list-style: none; margin: 0; padding: 0; display: grid; }
+.batch-queue > li { display: grid; gap: var(--space-2); padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
+.batch-queue > li:last-child { border-bottom: 0; }
+.batch-queue > li.is-invalid .batch-queue__main > .mono { color: var(--danger); }
+.batch-queue__main { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.batch-queue__main .wrap { min-width: 0; overflow-wrap: anywhere; }
+.batch-queue__main .field__error { flex-basis: 100%; }
+.batch-queue__controls { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+.batch-queue__controls .check { white-space: nowrap; }
+.batch-queue__condition { display: flex; align-items: center; gap: var(--space-2); }
+.batch-queue__condition .select { width: auto; min-height: 0; padding-top: 6px; padding-bottom: 6px; font-size: var(--text-xs); }
+.batch-queue__controls .input { flex: 1 1 220px; min-width: 0; }
+.batch-lending__foot { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.batch-lending__foot .muted { margin-right: auto; }
+@media (max-width: 900px) { .batch-lending__scans { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .batch-lending__body { padding: var(--space-4); }
+  .batch-lending__foot .btn { flex: 1 1 auto; }
+}
+
+
+@media (max-width: 1100px) {
+  .hardware-lab .model-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .hardware-lab .model-grid, .model-edit { grid-template-columns: minmax(0, 1fr); }
+  .lab-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2) var(--space-4); margin-bottom: var(--space-4); }
+  .lab-filters__search { align-items: stretch; flex-direction: column; }
+  .lab-filters__search > label:first-child { max-width: none; }
+  .lab-refresh { justify-content: flex-start; }
+  .material-admin .material-toolbar .search { flex: 1 1 100%; min-width: 0; margin-left: 0; }
+  .lab-cart { padding-left: var(--space-4); padding-right: var(--space-4); }
+}
+@media (max-width: 359px) {
+  .lab-facts { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* FIFO sort button and partial-approval selection controls */
+.material-admin .material-sort-btn { white-space: nowrap; flex: none; }
+.lab-grant-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin: 0 0 var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); }
+.lab-grant-bar__summary { font-size: var(--text-sm); color: var(--fg); }
+.lab-grant-bar__actions { display: flex; gap: var(--space-2); }
+.lab-items .lab-check-col { width: 42px; text-align: center; padding-left: var(--space-2); padding-right: var(--space-2); }
+.lab-items .lab-check-col input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; accent-color: var(--accent); vertical-align: middle; }
+.lab-reason-box { margin-top: var(--space-4); display: grid; gap: var(--space-2); }
+.lab-reason-presets { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+
+.lab-row-grant { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.lab-row-grant .is-active-reject { color: var(--danger); border-color: var(--danger); }
+
+/* ---------- 移动端硬件审批弹窗与列表优化 ---------- */
+.lab-reason-details { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; background: var(--bg-2); }
+.lab-reason-details > summary { cursor: pointer; font-size: var(--text-sm); font-weight: 500; color: var(--muted); list-style: none; display: flex; align-items: center; justify-content: space-between; }
+.lab-reason-details > summary::-webkit-details-marker { display: none; }
+.lab-reason-details > summary::after { content: '展开'; font-size: var(--text-xs); color: var(--accent-text); }
+.lab-reason-details[open] > summary::after { content: '收起'; }
+.lab-reason-details .lab-reason-box { margin-top: 10px; }
+
+@media (max-width: 720px) {
+  /* 审批弹窗整体紧凑适配手机视口，避免顶/底裁剪与嵌套滚动 */
+  .dialog--modal.dialog--wide {
+    width: calc(100% - 16px);
+    max-height: calc(100dvh - 16px);
+    padding: 14px 16px;
+  }
+  .dialog--wide .dialog__heading { padding-bottom: 10px; margin-bottom: 0; }
+  .dialog--wide .dialog__body { gap: 12px; margin-top: 10px; padding-right: 2px; }
+  .dialog--wide .dialog__body .table-wrap { overflow: visible; }
+  .dialog--wide .dialog__actions { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); gap: 8px; flex-wrap: wrap; }
+  .dialog--wide .dialog__actions .btn { min-height: 40px; }
+  .dialog--wide .dialog__actions .btn--primary { flex: 1 1 100%; order: -1; }
+  .dialog--wide .dialog__actions .btn:not(.btn--primary) { flex: 1 1 0; }
+
+  /* 申请人/团队/时间/状态 2 列排布，不再挤成 4 列 */
+  .lab-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; margin: 0; }
+  .lab-facts dt { margin-bottom: 2px; }
+
+  /* 项目/用途说明完整展示，舒适行高与内边距 */
+  .lab-purpose { padding: 12px 14px; margin: 0; gap: 6px; }
+  .lab-purpose p { font-size: var(--text-sm); line-height: 1.6; overflow-wrap: anywhere; }
+
+  /* 顶部勾选汇总条 */
+  .lab-grant-bar { padding: 10px 12px; margin: 0; gap: 8px; }
+  .lab-grant-bar__summary { font-size: var(--text-xs); line-height: 1.5; }
+  .lab-grant-bar__actions { width: 100%; display: flex; gap: 8px; }
+  .lab-grant-bar__actions .btn { flex: 1 1 0; min-height: 36px; }
+
+  /* 弹窗内设备表改为清晰独立的移动端卡片 */
+  .lab-items.table--stack { border: 0; }
+  .lab-items.table--stack tbody { display: grid; gap: 10px; }
+  .lab-items.table--stack tr {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 6px 8px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .lab-items.table--stack td { padding: 0; border: 0; }
+  .lab-items.table--stack td.lab-check-col { grid-column: 1; grid-row: 1; display: flex; align-items: center; padding-top: 2px; }
+  .lab-items.table--stack td.lab-check-col::before { display: none; }
+  .lab-items.table--stack td:nth-child(2) { grid-column: 2; grid-row: 1; }
+  .lab-items.table--stack td:not(.lab-check-col):not(:nth-child(2)) { grid-column: 1 / -1; }
+  .lab-items.table--stack td[data-label] { justify-content: space-between; align-items: center; gap: 8px; min-height: 24px; }
+  .lab-items.table--stack td[data-label]::before { flex: 0 0 auto; color: var(--muted); font-size: var(--text-xs); }
+  .lab-items.table--stack td[data-label="本轮批准"] { padding-top: 6px; margin-top: 4px; border-top: 1px dashed var(--line); }
+  .lab-items.table--stack .lab-row-grant { justify-content: flex-end; }
+  .lab-items.table--stack .input--narrow { width: 76px; min-height: 36px; text-align: center; }
+
+  /* 硬件后台列表页：顶部两排标签改为单行横向滑动，腾出首屏给申请卡片 */
+  .material-admin .material-toolbar { gap: 8px; padding: 12px 14px; }
+  .material-admin .material-toolbar > .tabs {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .material-admin .material-toolbar > .tabs::-webkit-scrollbar { display: none; }
+  .material-admin .material-toolbar > .tabs button { flex: 0 0 auto; white-space: nowrap; }
+  .material-admin .material-toolbar .toolbar__spacer { display: none; }
+  .material-admin .material-toolbar .material-sort-btn { flex: 0 0 auto; min-height: 36px; }
+  .material-admin .material-toolbar .search { flex: 1 1 160px; min-width: 0; }
+
+  /* 申请列表卡片更紧凑，用途限 3 行预览，点开弹窗看全文 */
+  .material-requests-table.table--stack tr { padding: 12px 14px; display: grid; gap: 6px; }
+  .material-requests-table.table--stack td[data-label] { align-items: flex-start; gap: 10px; }
+  .material-requests-table.table--stack td[data-label]::before { flex: 0 0 4.2em; padding-top: 2px; }
+  .material-requests-table.table--stack td.admin-purpose-cell .clamp {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.5;
+  }
+}
+
+/* ---------- 三态分段审批与步进器 ---------- */
+.lab-grant-bar--compact { padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); }
+.lab-grant-bar__links { display: inline-flex; align-items: center; gap: 14px; }
+.lab-grant-bar__links .link-btn { padding: 4px 2px; font-size: var(--text-sm); font-weight: 500; }
+.lab-grant-bar__summary .danger { color: var(--danger); }
+
+.lab-decision-cell { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.lab-seg { display: inline-grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 3px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--bg-2); gap: 2px; }
+.lab-seg__btn { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--text-xs); font-weight: 600; padding: 6px 12px; min-height: 30px; border-radius: var(--radius-pill); cursor: pointer; transition: background .15s, color .15s; white-space: nowrap; }
+.lab-seg__btn:disabled { opacity: .35; cursor: not-allowed; }
+.lab-seg__btn.is-approve { background: var(--accent-solid); color: var(--ink); }
+.lab-seg__btn.is-defer { background: var(--panel); color: var(--fg); box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }
+.lab-seg__btn.is-reject { background: var(--danger-soft); color: var(--danger); }
+
+.lab-stepper { display: inline-flex; align-items: center; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--panel); overflow: hidden; }
+.lab-stepper__btn { width: 32px; height: 32px; border: 0; background: transparent; color: var(--fg); font: inherit; font-size: 16px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+.lab-stepper__btn:disabled { opacity: .35; cursor: not-allowed; }
+.lab-stepper__input { width: 40px; min-height: 32px; height: 32px; border: 0; border-left: 1px solid var(--line); border-right: 1px solid var(--line); border-radius: 0; padding: 0 2px; text-align: center; font-weight: 600; background: transparent; -moz-appearance: textfield; }
+.lab-stepper__input::-webkit-inner-spin-button, .lab-stepper__input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+.lab-items tr.is-approved-pick { background: color-mix(in srgb, var(--accent-soft) 40%, var(--panel)); }
+.lab-items tr.is-rejected-pick { background: color-mix(in srgb, var(--danger-soft) 35%, var(--panel)); }
+.lab-items tr.is-deferred-pick td:first-child b { color: var(--fg); }
+
+.btn--danger-text { background: transparent; border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent); color: var(--danger); }
+.btn--danger-text:hover:not(:disabled) { background: var(--danger-soft); }
+.dialog__actions .lab-reject-all-btn, .approval-panel__actions .lab-reject-all-btn { margin-right: auto; }
+
+/* 按人归还: search a name, tick the devices, register the return without codes. */
+.material-admin .manual-return-bar { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; margin: 0 var(--space-4) var(--space-3); padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); }
+.material-admin .manual-return-bar__text { min-width: 0; }
+.material-admin .table .manual-return-check { text-align: center; }
+.material-admin .table .manual-return-check input { width: 18px; height: 18px; cursor: pointer; }
+.material-admin .table tr.is-selected > td { background: var(--bg-2); }
+.manual-return-list { max-height: 52vh; overflow: auto; margin-bottom: var(--space-3); }
+@media (max-width: 720px) {
+  .material-admin .manual-return-bar { margin: 0 var(--space-3) var(--space-3); }
+  .material-admin .manual-return-bar .btn { flex: 1 1 auto; }
+  .material-admin .table--stack .manual-return-check { text-align: left; }
+}
+
+/* 扫码办理 · 按队伍或姓名查找（归还免个人码） */
+.batch-find { display: grid; gap: 6px; margin-bottom: var(--space-3); }
+.batch-find__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 280px; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.batch-find__item { width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 8px 12px; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; font: inherit; }
+.batch-find__item:hover, .batch-find__item:focus-visible { background: var(--bg-2); }
+.batch-find__item .muted { overflow-wrap: anywhere; }

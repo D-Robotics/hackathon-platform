@@ -1,0 +1,62 @@
+/* Shared homepage/workbench navigation. Measured against /dev. */
+.brand-header.brand-header {--head-h:64px;position:fixed;inset:env(safe-area-inset-top,0px) 0 auto;z-index:50;display:block;height:var(--head-h);min-height:0;padding:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;transition:background-color .3s,box-shadow .3s;font-family:'PingFang SC','HarmonyOS Sans SC','Microsoft YaHei',sans-serif;color:#141018}
+.brand-header.brand-header.is-solid {background:rgba(255,255,255,.86);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 1px 0 rgba(26,29,38,.06)}
+.brand-header .head-inner {box-sizing:border-box;height:var(--head-h);display:flex;align-items:center;justify-content:space-between;gap:22px;padding:0 max(clamp(16px,2.1vw,40px),env(safe-area-inset-right,0px)) 0 max(clamp(16px,2.1vw,40px),env(safe-area-inset-left,0px))}
+.brand-header .brand {display:inline-flex;align-items:center;flex:none;margin:0;padding:0}
+.brand-header .brand .platform-mark {width:160px;height:20px;display:block;filter:none;object-fit:contain}
+.brand-header .platform-nav {display:flex;align-items:center;justify-content:center;gap:12px;flex:1;min-width:0;margin:0;padding:0}
+.brand-header .platform-nav a {display:inline-flex;align-items:center;min-height:44px;font-size:14px;line-height:1.5;font-weight:500;white-space:nowrap;color:#141018;border:0;border-bottom:2px solid transparent;border-radius:0;padding:0 10px;text-decoration:none;background:transparent;box-shadow:none;transition:color .2s,border-color .2s}
+.brand-header .platform-nav a:hover,.brand-header .platform-nav a.active {color:#cc3b0d;border-bottom-color:#cc3b0d;background:transparent}
+.brand-header .head-actions {display:flex;align-items:center;flex:none;flex-wrap:nowrap;gap:20px;margin:0;padding:0}
+.brand-header .head-link,.brand-header .head-login {display:inline-flex;align-items:center;gap:4px;min-height:44px;white-space:nowrap;text-decoration:none;color:#66616a;font-size:13px}
+.brand-header .head-login {color:#141018;font-size:14px;font-weight:500}
+.brand-header .account-menu__trigger {display:flex;align-items:center;min-height:44px;max-width:126px;color:#141018;font-size:14px;line-height:1.5;padding:0}
+.brand-header .header-apply {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:4px;color:white;font-size:15px;font-weight:600;text-decoration:none;background:linear-gradient(180deg,#ff5125 11.36%,#ff8400 90.91%)}
+.brand-header .conference-short {display:none}
+.brand-header .menu-btn {display:none;border:0;background:transparent;color:#141018;width:44px;height:44px;padding:10px;cursor:pointer}
+.brand-header .menu-btn svg {display:block;width:24px;height:24px}
+.brand-mobile-menu {position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:24px;background:white;color:#141018;border:0;overflow-y:auto;box-sizing:border-box}
+.brand-mobile-menu__top {display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px;font-size:22px}
+.brand-mobile-menu nav {display:flex;flex-direction:column;margin-top:24px;gap:0}
+.brand-mobile-menu nav a {padding:14px 0;border-bottom:1px solid #14101816;color:#141018;text-decoration:none;font-size:16px}
+.brand-mobile-menu nav a.active {color:#cc3b0d}
+@media(max-width:1180px){.brand-header .platform-nav{display:none!important}.brand-header .menu-btn{display:block}.brand-header .head-actions{gap:14px}.brand-header .head-inner{gap:16px}}
+@media(max-width:640px){.brand-header.brand-header{--head-h:56px}.brand-header .head-inner{padding-inline:12px;gap:8px}.brand-header .brand .platform-mark{width:112px;height:14px}.brand-header .head-actions{gap:10px}.brand-header .head-link,.brand-header .head-login{font-size:12px}.brand-header .conference-full{display:none}.brand-header .conference-short{display:inline}.brand-header .account-menu__trigger{max-width:80px;font-size:12px}.brand-header .menu-btn{width:36px;padding:6px}.brand-header .header-apply{font-size:12px;padding:0 10px}}
+@media(max-width:359px){.brand-header .brand .platform-mark{width:98px;height:auto}.brand-header .head-actions{gap:7px}.brand-header .head-inner{padding-inline:10px;gap:6px}.brand-header .account-menu__trigger{max-width:64px}}
+@media(prefers-reduced-motion:reduce){.brand-header,.brand-header *{transition:none!important}}
+/* Identity and messages occupy the same slots on the homepage and workbench. */
+.brand-header .header-identity-tools{display:flex;align-items:center;gap:12px}.brand-header .header-identity-tools[hidden]{display:none}
+.brand-header .header-code{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 12px;border:1px solid #e3b8a6;border-radius:999px;background:#fff0e8;color:#99310e;font:600 13px/1.5 'PingFang SC','Microsoft YaHei',sans-serif;white-space:nowrap;cursor:pointer;transition:background .2s}
+.brand-header .header-code:hover{background:#ffe0d1}.brand-header .header-code svg,.brand-header .header-inbox svg{width:18px;height:18px;flex:none}
+.brand-header .header-inbox{position:relative;display:grid;place-items:center;width:32px;height:38px;color:#1a1d26;text-decoration:none}
+.brand-header .header-inbox em{position:absolute;top:0;right:-4px;min-width:15px;padding:1px 3px;border-radius:10px;background:#c8390b;color:white;font:10px/1.3 sans-serif;text-align:center}
+.brand-header .head-actions{gap:18px}
+.home-personal-code{box-sizing:border-box;width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:28px;border:1px solid #e6e8eb;border-radius:20px;background:#fff;color:#1a1d26;overflow:auto;box-shadow:0 24px 80px #14101830;font-family:'PingFang SC','Microsoft YaHei',sans-serif}
+.home-personal-code::backdrop{background:#14101866}.home-personal-code header{display:flex;justify-content:space-between;align-items:center;gap:20px}.home-personal-code h2{font-size:20px;margin:0}.home-personal-code header button{width:36px;height:36px;border:1px solid #dcdde1;border-radius:50%;background:white;color:#1a1d26;font-size:24px;cursor:pointer}
+.home-personal-code .identity-caption{font-size:11px;color:#60636b;margin-top:24px}.home-personal-code h3{font-size:24px;margin:12px 0 20px}.home-personal-code .identity-qr{width:min(260px,100%);min-height:220px;margin:auto}.home-personal-code .identity-qr svg{width:100%;height:auto;display:block}.home-personal-code [role=status]{text-align:center;font-size:13px;margin:16px 0}.home-personal-code progress{display:block;width:100%;height:5px;accent-color:#cc3b0d}.home-personal-code .identity-note{font-size:13px;line-height:1.8;color:#60636b;margin-top:22px}
+@media(max-width:1400px){.brand-header .platform-nav{gap:6px}.brand-header .head-inner{gap:16px}}
+@media(max-width:640px){.brand-header .head-actions,.brand-header .header-identity-tools{gap:5px}.brand-header[data-auth-state=member] .head-link{display:none}.brand-header .header-code{padding:0 9px;min-height:36px;font-size:12px}.brand-header .header-code svg{display:none}.brand-header .header-inbox{width:28px}.brand-header .account-menu__trigger{max-width:60px}.brand-header .brand .platform-mark{width:104px}.brand-header .menu-btn{width:32px;padding:4px}}
+@media(max-width:359px){.brand-header .account-menu__trigger{max-width:42px}.brand-header .brand .platform-mark{width:92px}.brand-header .head-inner{gap:4px;padding-inline:8px}.brand-header .head-actions{gap:3px}}
+.brand-header .brand .logo-on-dark{display:none}
+:root[data-theme="dark"] .brand-header .brand .logo-on-light{display:none}
+:root[data-theme="dark"] .brand-header .brand .logo-on-dark{display:block}
+.brand-header .theme-toggle{display:grid;place-items:center;flex:none;width:38px;height:38px;padding:9px;border:1px solid var(--line-input);border-radius:50%;background:transparent;color:var(--fg);cursor:pointer}
+.brand-header .theme-toggle svg{width:18px;height:18px}
+:root[data-theme="dark"] .brand-header{color:var(--fg)}
+:root[data-theme="dark"] .brand-header.is-solid{background:var(--header-bg)}
+:root[data-theme="dark"] .brand-header .platform-nav a,:root[data-theme="dark"] .brand-header .account-menu__trigger,:root[data-theme="dark"] .brand-header .header-inbox,:root[data-theme="dark"] .brand-header .menu-btn{color:var(--fg)}
+:root[data-theme="dark"] .brand-mobile-menu{background:var(--panel);color:var(--fg)}
+:root[data-theme="dark"] .brand-mobile-menu nav a{color:var(--fg);border-color:var(--line)}
+
+/* Keep identity actions aligned across the homepage and workbench. */
+.brand-header .header-code, .brand-header .theme-toggle, .brand-header .header-inbox { height: 40px; min-height: 40px; }
+.brand-header .header-code { flex-shrink: 0; }
+.brand-header .theme-toggle, .brand-header .header-inbox { width: 40px; padding: 0; }
+@media(max-width:640px) {
+ .brand-header .header-code, .brand-header .header-inbox { height: 44px; min-height: 44px; }
+ .brand-header .header-inbox { width: 36px; }
+}
+
+/* Give the KV mark a little more room at the left edge without moving navigation. */
+.brand-header.brand-header .brand {transform:translateX(-12px)}
+@media(max-width:760px){.brand-header.brand-header .brand {transform:translateX(-4px)}}

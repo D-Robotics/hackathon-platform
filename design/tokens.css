@@ -1,0 +1,140 @@
+/*
+ * Hackathon Platform 设计变量
+ * 官网（首页）和平台（services/junction 的选手与运营页面）共用这一份。
+ * 改颜色、字体、圆角只改这里，页面里不要写死这些值。
+ * 说明与示例见 design/index.html。
+ *
+ * 默认浅色，与官网一致；平台页面可切换深色（html[data-theme="dark"]，见文件末尾），
+ * 深色只重定义颜色，字号、间距、圆角两套共用。
+ */
+:root {
+  color-scheme: light;
+  /* 背景与面板，取自官网「填充/*」「线/*」：浅灰底，白色面板 */
+  --bg: #f2f3f6;
+  --bg-2: #eceef2;
+  --panel: #ffffff;
+  --panel-2: #f2f4f7;
+  --line: #e6e8eb;
+  --line-strong: #d3d6db;
+  /* 输入框与复选框的边框：控件轮廓与白底对比度不低于 3:1 */
+  --line-input: #8f949d;
+
+  /* 文字，取自官网「文字/*」。--dim 对比度不足正文要求，只用于装饰性的小标签和分隔信息 */
+  --fg: #1a1d26;
+  --muted: #60636b;
+  --dim: #80848c;
+
+  /* 品牌色：与官网同一个橙。#ff5125 只用于色块、图标和进度条；
+     橙色文字用 --accent-text，实心按钮用 --accent-solid，二者在白底上都满足 4.5:1。
+     官网的橙色渐变只留给选手顶栏的唯一入口（个人码 / 报名）。 */
+  --accent: #ff5125;
+  --accent-text: #cc2900;
+  --accent-solid: #e22e00;
+  --accent-hover: #c42700;
+  --accent-soft: rgba(255, 81, 37, 0.1);
+  --accent-line: rgba(255, 81, 37, 0.32);
+  --accent-grad: linear-gradient(180deg, #ff5125 11.36%, #ff8400 90.91%);
+  /* 橙色实底上的文字与图标 */
+  --ink: #ffffff;
+  /* 状态色实底（已签到标签、提示图标）上的文字 */
+  --on-status: #ffffff;
+  /* 半透明顶栏、遮罩 */
+  --header-bg: rgba(255, 255, 255, 0.86);
+  --backdrop: rgba(26, 29, 38, 0.4);
+
+  /* 状态色：只用于平台的状态标签与提示，不用于装饰；在白底上保证文字可读 */
+  --ok: #0b7a47;
+  --ok-soft: rgba(11, 122, 71, 0.1);
+  /* 警告：文字用深色保证可读，圆点和进度条用官网日程标签的橙黄 */
+  --warn: #a35400;
+  --warn-fill: #ff8400;
+  --warn-soft: rgba(255, 132, 0, 0.12);
+  --danger: #d92d3a;
+  --danger-soft: rgba(217, 45, 58, 0.08);
+  --info: #2660ff;
+  --info-soft: rgba(38, 96, 255, 0.08);
+  /* 已录取待确认：官网日程标签的紫，与橙色操作区分开 */
+  --violet: #6304b0;
+  --violet-soft: rgba(99, 4, 176, 0.08);
+
+  /* 字体：英文 Sora，中文用系统字体，等宽 JetBrains Mono */
+  --font-sans: "Sora Variable", "Sora", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* 平台字号（官网大标题另用 clamp 自行放大） */
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-md: 17px;
+  --text-lg: 20px;
+  --text-xl: 26px;
+  --text-2xl: 34px;
+
+  /* 间距：4px 基准 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* 圆角，与官网 4 / 12 / 20 一致：按钮与输入框 4px，面板 12px，大卡片 20px，标签用胶囊形 */
+  --radius: 4px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  /* 官网卡片阴影 */
+  --shadow: 0 1px 2px rgba(26, 29, 38, 0.05), 0 8px 24px rgba(26, 29, 38, 0.06);
+  /* 每页一块重点区域的底色：官网展区数据卡的紫粉橙，调淡后铺在白色面板上 */
+  --spotlight: linear-gradient(120deg, rgba(255, 81, 37, 0.08) 0%, rgba(223, 156, 240, 0.12) 55%, rgba(182, 160, 255, 0.14) 100%);
+  --shadow-lg: 0 2px 8px rgba(0, 0, 0, 0.05), 0 14px 36px rgba(26, 29, 38, 0.06);
+
+  /* 布局与动效 */
+  --gutter: clamp(16px, 4vw, 56px);
+  --maxw: 1440px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 深色：沿用改版前的深色底，品牌橙与浅色一致，状态色提亮以便在深底上阅读 */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0b0b;
+  --bg-2: #111111;
+  --panel: #151515;
+  --panel-2: #1f1f1f;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --line-input: rgba(255, 255, 255, 0.36);
+
+  --fg: #f4f1ec;
+  --muted: rgba(244, 241, 236, 0.62);
+  --dim: rgba(244, 241, 236, 0.46);
+
+  --accent-text: #ff7552;
+  --accent-solid: #e22e00;
+  --accent-hover: #f04414;
+  --accent-soft: rgba(255, 81, 37, 0.14);
+  --accent-line: rgba(255, 81, 37, 0.42);
+  --ink: #ffffff;
+  --on-status: #0b0b0b;
+  --header-bg: rgba(11, 11, 11, 0.85);
+  --backdrop: rgba(0, 0, 0, 0.6);
+
+  --ok: #3ecf8e;
+  --ok-soft: rgba(62, 207, 142, 0.12);
+  --warn: #f5b83d;
+  --warn-fill: #f5b83d;
+  --warn-soft: rgba(245, 184, 61, 0.12);
+  --danger: #ff5a6e;
+  --danger-soft: rgba(255, 90, 110, 0.12);
+  --info: #6fb1ff;
+  --info-soft: rgba(111, 177, 255, 0.12);
+  --violet: #b98cff;
+  --violet-soft: rgba(185, 140, 255, 0.14);
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --spotlight: linear-gradient(120deg, rgba(255, 81, 37, 0.12) 0%, rgba(223, 156, 240, 0.08) 55%, rgba(182, 160, 255, 0.1) 100%);
+  --shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.5);
+}

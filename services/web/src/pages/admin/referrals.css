@@ -1,0 +1,31 @@
+.ui .referral-tools { display: grid; grid-template-columns: minmax(210px, 2fr) repeat(4, minmax(114px, 1fr)); align-items: end; gap: 12px; padding: 20px 24px 16px; }
+.ui .referral-tools .field { min-width: 0; margin: 0; gap: 6px; font-size: 13px; color: var(--muted); }
+.ui .referral-tools .search { min-width: 0; width: 100%; }
+.ui .referral-summary { display: flex; align-items: center; gap: 16px; padding: 0 24px 16px; }
+.ui .referral-summary .select { width: 130px; min-height: 36px; padding-block: 5px; font-size: 13px; }
+.ui .referrals-table { min-width: 740px; }
+.ui .referral-person { overflow-wrap: anywhere; }
+.ui .referral-person > .muted { display: block; margin-top: 6px; }
+.ui .referral-person .row { gap: 8px; }
+.ui .referral-actions { white-space: normal; }
+.ui .referral-actions .btn + .btn { margin-left: 6px; }
+.ui .referral-url { display: flex; align-items: center; gap: 8px; }
+.ui .referral-url .input { min-width: 0; flex: 1; font-size: 13px; }
+.ui .referral-url .btn { flex-shrink: 0; }
+@media (max-width: 1100px) {
+  .ui .referral-tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ui .referral-tools .search { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .ui .referral-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 16px; }
+  .ui .referral-tools .select, .ui .referral-tools .input { font-size: 16px; }
+  .ui .referral-summary { gap: 8px; flex-wrap: wrap; padding: 0 16px 14px; }
+  .ui .referrals-table, .ui .referrals-table tbody { display: block; min-width: 0; }
+  .ui .referrals-table colgroup, .ui .referrals-table thead { display: none; }
+  .ui .referrals-table tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 18px 16px; border-top: 1px solid var(--line); }
+  .ui .referrals-table td { display: block; width: auto; padding: 0; border: 0; }
+  .ui .referrals-table .referral-person, .ui .referrals-table .referral-actions { grid-column: 1 / -1; }
+  .ui .referral-count::before { content: attr(data-label); display: block; margin-bottom: 4px; color: var(--muted); font-family: inherit; font-size: 12px; }
+  .ui .referral-actions { display: flex !important; flex-wrap: wrap; gap: 8px; }
+  .ui .referral-actions .btn { flex: 1; min-width: 74px; margin: 0 !important; }
+}

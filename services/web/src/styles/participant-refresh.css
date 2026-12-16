@@ -1,0 +1,542 @@
+/* Participant pages aligned with the approved V12 prototype (reference/index.html).
+   Scoped to .participant-ui (main.page) and .topbar--participant: the website,
+   administrator and judge layouts keep design/platform.css untouched.
+   190px (desktop) / 140px (mobile) with the 30px symbol. */
+
+/* ---------- page shell ---------- */
+.participant-ui { max-width: 1320px; padding: 40px 36px 96px; gap: 24px; font-size: 16px; align-content: start; }
+@media (min-width: 1650px) { .participant-ui { padding-top: 48px; } }
+.participant-ui > .page-head { margin-bottom: 4px; } /* 24px grid gap + 4px = the reference 28px */
+
+.participant-ui h1, .participant-ui .ui-title { font-size: 30px; font-weight: 600; line-height: 1.4; letter-spacing: -.8px; }
+.ui .participant-ui .ui-h2 { font-size: 30px; font-weight: 600; line-height: 1.4; letter-spacing: -.8px; margin-top: 0; }
+.ui .participant-ui .ui-h3 { font-size: 16px; font-weight: 600; line-height: 1.6; letter-spacing: 0; }
+.participant-ui p { color: var(--muted); }
+/* Reference resets link underlines; keep the two places that rely on them. */
+.participant-ui a { text-decoration: none; }
+.participant-ui a.link-btn, .participant-ui .check a { text-decoration: underline; text-underline-offset: 3px; }
+.participant-ui .small, .participant-ui small { font-size: 14px; }
+.participant-ui .mono { letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.participant-ui .eyebrow, .participant-ui .ui-eyebrow { display: none; }
+
+/* page head */
+.participant-ui .page-head { align-items: center; gap: 24px; }
+.participant-ui .page-head .row { gap: 12px; }
+.participant-ui .page-head p { margin-top: 8px; }
+.participant-ui .page-head .badge { font-size: 13px; }
+.participant-ui .section-label { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 4px 0 16px; }
+.participant-ui .section-label h2, .participant-ui .section-title { font-size: 16px; font-weight: 600; margin: 0; }
+.participant-ui .section-label .muted { font-size: 14px; }
+
+/* ---------- topbar (participant state only) ---------- */
+.topbar--participant { min-height: 76px; height: auto; gap: 36px; padding: 0 36px; background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.topbar--participant .topbar__brand { gap: 20px; }
+.topbar--participant .topbar__brand img { width: 130px; height: auto; }
+.topbar--participant .topbar__brand span { font-size: 16px; }
+.topbar--participant .topbar__nav { gap: 8px; margin-left: 0; }
+.topbar--participant .topbar__nav a { padding: 8px 16px; font-size: 16px; }
+.topbar--participant .topbar__user { gap: 12px; font-size: 16px; }
+.topbar--participant .topbar__name { font-size: 16px; }
+.topbar--participant .avatar { width: 32px; height: 32px; font-size: 16px; font-weight: 400; color: var(--accent-text); background: var(--accent-soft); border-color: var(--accent-line); }
+.topbar--participant .pass-trigger { padding: 8px 14px; gap: 8px; font-size: 14px; min-height: 0; height: auto; font-weight: 500; }
+.topbar--participant .pass-trigger svg { width: 17px; height: 17px; }
+.topbar--participant .topbar__user .btn { min-height: 0; height: auto; padding: 6px 12px; font-size: 14px; }
+
+/* ---------- buttons, badges, cards ---------- */
+.participant-ui .btn { font-size: 15px; font-weight: 500; letter-spacing: 0; min-height: 38px; height: auto; padding: 9px 17px; gap: 8px; line-height: 1.5; }
+.participant-ui .btn--sm { font-size: 14px; min-height: 0; height: auto; padding: 6px 12px; }
+.participant-ui .btn--lg { font-size: 15px; min-height: 38px; height: auto; padding: 9px 17px; }
+.participant-ui .btn--quiet { padding: 9px 12px; }
+/* Visible button surfaces, participant only: default/quiet/ghost are white with a
+   discernible border, primary carries the site's orange gradient and danger a red
+   outline. Hover and keyboard focus give clear feedback; disabled dims. */
+.ui .participant-ui .btn:not(.btn--primary):not(.btn--danger) { background: var(--panel); border-color: var(--line-strong); }
+.ui .participant-ui .btn:not(.btn--primary):not(.btn--danger):hover:not(:disabled),
+.ui .participant-ui .btn:not(.btn--primary):not(.btn--danger):focus-visible:not(:disabled) { background: var(--panel-2); border-color: var(--muted); }
+.ui .participant-ui .btn--danger { background: var(--panel); border-color: color-mix(in srgb, var(--danger) 40%, transparent); color: var(--danger); }
+.ui .participant-ui .btn--danger:hover:not(:disabled),
+.ui .participant-ui .btn--danger:focus-visible:not(:disabled) { background: var(--danger-soft); border-color: var(--danger); }
+.ui .participant-ui .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ui .participant-ui .btn:disabled, .ui .participant-ui .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.participant-ui .btn .arrow { font-style: normal; }
+.participant-ui .badge { height: auto; padding: 3px 9px; font-size: 13px; font-weight: 400; gap: 6px; line-height: 1.6; border-color: var(--line-strong); background: none; }
+.participant-ui .badge::before { width: 5px; height: 5px; }
+.participant-ui .badge--confirmed, .participant-ui .badge--ok { color: var(--ok); background: var(--panel); border-color: color-mix(in srgb, var(--ok) 55%, transparent); }
+.participant-ui .badge--pending, .participant-ui .badge--warn { color: #1a1d26; background: var(--warn-fill); border-color: var(--warn-fill); }
+.participant-ui .badge--review, .participant-ui .badge--info { color: var(--info); background: var(--info-soft); border-color: color-mix(in srgb, var(--info) 30%, transparent); }
+.participant-ui .badge--rejected { color: var(--danger); background: var(--danger-soft); border-color: color-mix(in srgb, var(--danger) 30%, transparent); }
+.participant-ui .badge--accepted { color: var(--on-status); background: var(--violet); border-color: var(--violet); }
+/* 已签到 keeps its green tint here too; the .participant-ui .badge reset above would otherwise clear it. */
+.participant-ui .badge--done { color: var(--ok); background: var(--ok-soft); border-color: transparent; }
+
+.participant-ui .card { border-radius: var(--radius); padding: 20px; }
+.participant-ui .card--flush { padding: 0; }
+.ui .participant-ui .card__title { font-size: 16px; font-weight: 600; line-height: 1.6; }
+.participant-ui .card__head, .participant-ui .notifications__head { gap: 12px; }
+.participant-ui .card__head { padding-bottom: 16px; margin-bottom: 16px; }
+.participant-ui .card-pad { padding: 20px; }
+.participant-ui .notifications__head { padding: 18px 20px; }
+.participant-ui .notifications__body { padding: 20px; }
+.participant-ui .notifications__head .muted { font-size: 14px; }
+.participant-ui .inbox > li { padding: 18px 20px; gap: 12px; }
+.participant-ui .table-foot { padding: 14px 20px; }
+
+/* alerts, fields, inputs */
+.participant-ui .input, .participant-ui .select, .participant-ui .textarea { font-size: 14px; min-height: 0; padding: 10px 12px; line-height: 1.75; }
+.participant-ui .textarea { min-height: 100px; }
+.participant-ui .field { gap: 6px; }
+.participant-ui .field__label { font-size: 14px; font-weight: 400; }
+.participant-ui .field__hint, .participant-ui .field__count { font-size: 12px; }
+.participant-ui .field__count { color: var(--dim); font-family: var(--font-mono); justify-self: start; }
+.participant-ui .two { gap: 18px; margin-bottom: 16px; }
+.participant-ui .two > .field { margin-bottom: 0; }
+
+/* ---------- overview grid + workspace cards ---------- */
+.ui .participant-ui .overview-grid { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 24px; align-items: start; }
+.overview-grid > div { min-width: 0; }
+/* Left column stacks its blocks with the reference 24px rhythm */
+.overview-grid > div:first-child { display: grid; gap: 24px; align-content: start; }
+.overview-side { display: grid; gap: 16px; align-items: start; }
+
+.workspace-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.workspace-card { padding: 20px; display: flex; flex-direction: column; gap: 12px; min-height: 216px; min-width: 0; transition: border-color .16s; }
+.workspace-card:hover { border-color: var(--line-strong); }
+.workspace-card .module-title { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.workspace-card .module-title h3 { font-size: 16px; font-weight: 600; margin: 0; }
+.workspace-name { font-size: 17px; color: var(--fg); line-height: 1.65; overflow-wrap: anywhere; margin: 0; }
+.workspace-card > .small { overflow-wrap: anywhere; }
+.workspace-card .tiny-metrics { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.workspace-card .tiny-metrics b { color: var(--fg); font-size: 26px; margin-right: 5px; font-variant-numeric: tabular-nums; }
+.workspace-card .tiny-metrics span { font-size: 14px; color: var(--muted); }
+.workspace-card .go { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--fg); }
+.workspace-card .go span { font-size: 17px; }
+.registration-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.registration-summary .label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 5px; }
+.registration-summary b { font-size: 14px; overflow-wrap: anywhere; }
+
+/* ---------- participation flow (right column) ---------- */
+.participation-flow { align-self: start; position: sticky; top: 100px; }
+/* 报名进度 is the participant's headline panel: the site's spotlight tint. */
+.participation-flow > .card { background: var(--spotlight), var(--panel); }
+.participation-flow .card-head { padding: 18px 20px; margin-bottom: 0; border-bottom: 1px solid var(--line); }
+.ui .participation-flow .card-head .card__title, .participation-flow .card-head h2 { font-size: 17px; font-weight: 600; }
+.flow-body { padding: 20px; }
+.participant-ui .timeline { list-style: none; padding: 0; margin: 20px 0 0; }
+.participant-ui .timeline li { display: flex; gap: 12px; position: relative; padding-bottom: 19px; }
+.participant-ui .timeline li:last-child { padding-bottom: 0; }
+.participant-ui .timeline li:not(:last-child)::before { content: ''; position: absolute; left: 9px; top: 21px; bottom: 0; width: 1px; background: var(--line-strong); }
+.participant-ui .timeline .dot { border: 1px solid var(--line-strong); border-radius: 50%; display: grid; place-items: center; width: 19px; height: 19px; font-size: 12px; color: var(--muted); background: var(--panel); position: relative; flex-shrink: 0; margin-top: 3px; }
+.participant-ui .timeline .done .dot { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 30%, transparent); }
+.participant-ui .timeline small { display: block; color: var(--muted); margin-top: 3px; font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+.participant-ui .flow-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; row-gap: 2px; }
+.participant-ui .flow-title { font-size: 14px; font-weight: 600; color: var(--fg); }
+.participant-ui a.flow-title:hover { color: var(--accent-text); }
+.participant-ui .flow-title span, .participant-ui .flow-title .flow-arrow { font-size: 13px; color: var(--dim); margin-left: 3px; }
+.participant-ui .flow-status { font-size: 12px; white-space: nowrap; color: var(--dim); }
+.participant-ui .flow-status.done { color: var(--ok); }
+.participant-ui .flow-status.active { color: var(--warn); }
+.participant-ui .flow-status.next, .participant-ui .flow-status.future { color: var(--muted); }
+.participant-ui .timeline .active .dot { border-color: var(--accent-line); color: var(--accent-text); background: var(--accent-soft); }
+/* 未来步骤只靠 muted 的状态和标题区分，不再整块压暗：之前 .65 的透明度叠在
+   dim 状态字上，文字几乎不可读 */
+.participant-ui .timeline .future .flow-title { color: var(--muted); }
+.participant-ui .flow-todo { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 0; }
+.participant-ui .flow-todo h3 { font-size: 14px; font-weight: 600; margin: 0 0 10px; }
+/* 当前待办 entries render as compact buttons; the react-router Links keep their handlers. */
+.participant-ui .flow-todo a { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; font-size: 13px; font-weight: 500; padding: 7px 12px; margin-top: 8px; color: var(--fg); background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.participant-ui .flow-todo a:hover, .participant-ui .flow-todo a:focus-visible { background: var(--panel-2); border-color: var(--muted); color: var(--fg); }
+.participant-ui .flow-todo a span { color: var(--accent-text); }
+.participation-flow .quiet-line { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+.participant-ui .flow-current { display: grid; gap: 6px; }
+.participant-ui .flow-current p { margin: 0; }
+.participant-ui .flow-current + .timeline { margin-top: 16px; }
+.participation-flow .micro-note { font-size: 12px; line-height: 1.8; color: var(--dim); }
+
+/* applicant-stage progress reuses the reference timeline geometry */
+.participant-ui .track { margin: 0; }
+.participant-ui .track li { grid-template-columns: 19px 1fr; gap: 12px; padding-bottom: 19px; }
+.participant-ui .track li::before { left: 9px; top: 21px; }
+.participant-ui .track__dot { width: 19px; height: 19px; font-size: 12px; background: var(--panel); border-color: var(--line-strong); color: var(--muted); }
+.participant-ui .track li.is-current .track__dot { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-text); box-shadow: none; }
+.participant-ui .track li.is-done .track__dot { background: var(--panel); border-color: color-mix(in srgb, var(--ok) 30%, transparent); color: var(--ok); }
+.participant-ui .track b { font-size: 14px; font-weight: 600; }
+.participant-ui .track p { font-size: 12px; }
+
+/* ---------- registration drawer (报名内容回看) ---------- */
+.participant-ui .overlay { position: fixed; inset: 0; background: var(--backdrop); backdrop-filter: blur(3px); z-index: 50; display: flex; justify-content: flex-end; }
+.participant-ui .drawer--side { width: min(680px, 100%); height: 100%; background: var(--panel); border-left: 1px solid var(--line-strong); display: flex; flex-direction: column; box-shadow: -20px 0 80px rgba(26, 29, 38, 0.12); }
+.participant-ui .drawer--side .drawer-head { padding: 25px 28px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.participant-ui .drawer--side .drawer-title { font-size: 20px; font-weight: 600; margin: 0; }
+.participant-ui .drawer--side .drawer-eyebrow { font-family: var(--font-mono); font-size: 13px; letter-spacing: 1.7px; text-transform: uppercase; color: var(--accent-text); margin-bottom: 9px; display: block; }
+.participant-ui .drawer--side .drawer-body { overflow: auto; padding: 28px; }
+.participant-ui .drawer--side .drawer-body section + section { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 20px; }
+.participant-ui .drawer--side .drawer-body h3 { font-size: 16px; font-weight: 600; margin: 0 0 16px; }
+.participant-ui .drawer--side .drawer-foot { border-top: 1px solid var(--line); padding: 16px 28px; font-size: 13px; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.participant-ui .read-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.participant-ui .read-item { min-width: 0; }
+.participant-ui .read-item dt { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+.participant-ui .read-item dd { margin: 0; color: var(--fg); font-size: 15px; line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; }
+.participant-ui .drawer-status-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+.participant-ui .btn.square { min-width: 34px; width: 34px; height: 34px; min-height: 34px; padding: 0; border-radius: var(--radius); font-size: 22px; line-height: 1; }
+@media (max-width: 760px) {
+  .participant-ui .drawer--side .drawer-head { padding: 20px; }
+  .participant-ui .drawer--side .drawer-body { padding: 20px; }
+  .participant-ui .drawer--side .drawer-foot { padding: 16px 20px; }
+  .participant-ui .read-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- personal code modal (identity) ----------
+   The modal opens from the topbar, outside .participant-ui, so every rule here
+   targets .dialog--identity, scoped through .ui (body) to beat the shared
+   .dialog / .dialog--modal styles in app.css and platform.css. */
+.ui .dialog--identity { width: min(460px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; padding: 22px 22px 18px; border-color: var(--line); }
+.ui .dialog--identity h3 { font-size: 16px; font-weight: 600; }
+.ui .dialog--identity .dialog__body { gap: 10px; }
+.ui .dialog--identity .dialog__actions { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.ui .dialog--identity .pass-caption { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); letter-spacing: 1px; }
+.ui .dialog--identity .pass-caption span:first-child { color: var(--accent-text); font-family: var(--font-mono); }
+.ui .dialog--identity .pass-name { font-size: 22px; line-height: 1.3; font-weight: 600; text-align: center; margin: 6px 0 0; }
+.ui .dialog--identity .qr-large { width: 220px; max-width: 100%; margin: 12px auto; padding: 12px; background: #fff; border-radius: var(--radius); flex-shrink: 0; }
+.ui .dialog--identity .qr-large svg { width: 100%; display: block; }
+/* Remaining lifetime, directly under the QR and above the uses strip. */
+.ui .dialog--identity .pass-expiry { text-align: center; }
+.ui .dialog--identity .pass-expiry__time { display: flex; justify-content: center; align-items: baseline; gap: 6px; margin: 0; font-size: 13px; color: var(--muted); }
+.ui .dialog--identity .pass-expiry__time b { font-family: var(--font-mono); font-size: 22px; line-height: 1.2; font-weight: 600; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+.ui .dialog--identity .pass-expiry__auto { font-size: 11px; color: var(--muted); margin-left: 6px; }
+.ui .dialog--identity .pass-expiry__bar { display: block; width: min(220px, 100%); height: 3px; margin: 8px auto 0; border: 0; border-radius: 4px; background: var(--line); overflow: hidden; accent-color: var(--accent); }
+.ui .dialog--identity .pass-expiry__bar::-webkit-progress-bar { background: var(--line); border-radius: 4px; }
+.ui .dialog--identity .pass-expiry__bar::-webkit-progress-value { background: var(--accent); border-radius: 4px; }
+.ui .dialog--identity .pass-expiry__bar::-moz-progress-bar { background: var(--accent); border-radius: 4px; }
+.ui .dialog--identity .pass-note { text-align: center; font-size: 13px; margin: 6px 0 0; }
+/* Four on-site uses: bullets removed, four equal columns at every width. */
+.ui .dialog--identity .pass-use-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 14px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); list-style: none; text-align: center; }
+.ui .dialog--identity .pass-use-list li { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.ui .dialog--identity .pass-use-list svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--accent-text); }
+@media (max-width: 760px) { .ui .dialog--identity .qr-large { width: min(200px, 100%); margin: 10px auto; } }
+@media (max-width: 430px) {
+  .ui .dialog--identity .pass-use-list li { font-size: 12px; }
+  .ui .dialog--identity .pass-use-list svg { width: 18px; height: 18px; }
+}
+
+/* ---------- team ---------- */
+/* One column: full-width member grid, then the two entry cards side by side. */
+.ui .participant-team .team-layout-v2 { display: grid; gap: 20px; align-items: start; }
+.participant-team .team-layout-v2 > div { min-width: 0; }
+.participant-ui .member-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.participant-ui .member-card { display: flex; flex-direction: column; padding: 20px; min-height: 118px; min-width: 0; }
+.participant-ui .member-card:not(.member-card--open) { row-gap: 16px; }
+.participant-ui .member-head { display: flex; align-items: center; gap: 10px; }
+.participant-ui .member-avatar { display: grid; place-items: center; height: 34px; width: 34px; flex-shrink: 0; border-radius: var(--radius); background: var(--panel-2); border: 0; color: var(--muted); font-size: 16px; }
+.participant-ui .member-card.is-me .member-avatar { background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent-line); }
+.participant-ui .member-head h3 { font-size: 16px; font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+.participant-ui .member-head h3 .small { font-size: 13px; }
+.participant-ui .member-role { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.participant-ui .member-foot { margin-top: auto; padding-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--line); }
+.participant-ui .member-foot span { font-size: 13px; color: var(--dim); }
+/* Long content never blows the card open: a 50-char team name, an 80-char Latin
+   skill tag or a long booth/zone label wrap inside their own box instead. */
+.participant-ui .member-card .skill-tag, .participant-ui .team-project-name,
+.participant-ui .member-card .badge, .participant-ui .team-side .badge {
+  max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+.participant-team .team-side .btn { max-width: 100%; }
+.participant-ui .team-side { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; min-width: 0; }
+.participant-ui .team-side > .card { display: flex; flex-direction: column; align-items: stretch; min-height: 176px; min-width: 0; row-gap: 16px; }
+.participant-ui .team-side h3 { font-size: 16px; font-weight: 600; margin: 0; }
+.participant-ui .team-side p { margin: 0; }
+.participant-ui .team-side .team-project-name { margin: 0; }
+.team-project-name { font-size: 17px; font-weight: 600; line-height: 1.7; margin: 12px 0 0; }
+.participant-ui .team-side .btn { margin-top: auto; align-self: flex-start; }
+.team-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 0; padding-top: 14px; border-top: 1px solid var(--line); }
+.team-controls .select { width: auto; min-height: 0; padding-top: 6px; padding-bottom: 6px; font-size: 14px; }
+.team-edit-form { display: grid; gap: 16px; }
+.team-candidates { margin-top: 0; }
+.participant-team .page-head p { font-size: 14px; }
+.participant-team .team-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+
+/* ---------- V13：成员技能与分工、组队大厅 ---------- */
+.skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-tag { padding: 2px 8px; border: 1px solid var(--line-strong); border-radius: 3px; background: var(--bg-2); color: var(--muted); font-size: 13px; line-height: 1.6; }
+.skill-tag--need { border-color: var(--accent-line); color: var(--accent-text); }
+.member-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.member-roles .field { margin-bottom: 0; }
+.member-card--open { border-style: dashed; justify-content: center; align-items: center; gap: 6px; text-align: center; color: var(--muted); }
+.member-card--open b { color: var(--fg); font-size: 15px; }
+.team-hall { display: grid; gap: 20px; }
+.hall-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+.hall-head { flex-wrap: wrap; row-gap: 10px; }
+.hall-head .search { max-width: 240px; flex: 0 1 240px; }
+.hall-open-toggle { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.hall-open-toggle input { accent-color: var(--accent); }
+.team-create { position: sticky; top: 100px; }
+.team-create form, .team-create > :first-child { display: grid; gap: 12px; align-content: start; }
+.team-create h2 { margin: 0; }
+.team-pending { border-color: var(--accent-line); }
+@media (max-width: 1200px) { .hall-layout { grid-template-columns: minmax(0, 1fr) 300px; } }
+@media (max-width: 1080px) {
+  .hall-layout { grid-template-columns: 1fr; }
+  .team-create { position: static; }
+}
+/* 分步状态条：桌面保持平台 4 列，窄屏折成 2×2，标题和计数都不缩字号 */
+@media (max-width: 720px) {
+  .participant-ui .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .participant-ui .steps li span, .participant-ui .steps li.is-current span { display: inline; white-space: normal; }
+  .steps__link { flex-wrap: wrap; }
+  .member-roles { grid-template-columns: 1fr; }
+}
+
+/* ---------- hardware lab ---------- */
+.lab-section-tabs { display: flex; gap: 28px; border-bottom: 1px solid var(--line); margin-bottom: 24px; overflow-x: auto; scrollbar-width: none; }
+.lab-section-tabs::-webkit-scrollbar { display: none; }
+.lab-section-tabs button { font: inherit; font-size: 15px; padding: 0 2px 15px; color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent; white-space: nowrap; cursor: pointer; }
+.lab-section-tabs button[aria-selected="true"] { border-bottom-color: var(--accent); color: var(--fg); }
+.lab-section-tabs .count { margin-left: 7px; color: var(--dim); font-size: 13px; }
+
+.lab-filters { padding: 0 0 18px; gap: 12px; background: none; border: 0; display: flex; align-items: center; flex-wrap: wrap; }
+.lab-filters .search { max-width: 280px; flex: 0 1 280px; }
+.lab-filters .search > span { font-size: 14px; display: block; margin-bottom: 5px; }
+.lab-filters .search .input { min-height: 0; }
+.lab-chips { display: flex; gap: 4px; flex-wrap: wrap; }
+.participant-ui .chip { border: 1px solid transparent; background: none; color: var(--muted); padding: 6px 9px; font-size: 13px; border-radius: var(--radius-pill); cursor: pointer; }
+.participant-ui .chip:hover { color: var(--fg); }
+.participant-ui .chip.active { color: var(--fg); background: var(--panel-2); border-color: var(--line-strong); }
+.lab-filter-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-left: auto; }
+.lab-filter-meta p { margin: 0; font-size: 13px; }
+.lab-refresh { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
+.lab-available-toggle { display: flex; align-items: center; gap: 7px; cursor: pointer; font-size: 13px; color: var(--muted); }
+.lab-available-toggle input { accent-color: var(--accent); }
+
+.ui .participant-ui.hardware-lab .model-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.model-card.lab-device { padding: 18px; gap: 14px; min-height: 310px; }
+.lab-device.is-picked { border-color: var(--accent-line); }
+.lab-device-heading { min-height: 0; display: flex; flex-direction: column; gap: 2px; }
+.lab-device-heading > .row { align-items: flex-start; flex-wrap: nowrap; gap: 8px; }
+.lab-device-heading b { font-size: 17px; line-height: 1.5; font-weight: 600; overflow-wrap: anywhere; }
+.lab-device-heading .badge { flex-shrink: 0; font-size: 13px; }
+.lab-category-label { font-size: 12px; color: var(--muted); }
+.lab-device-details { font-size: 13px; color: var(--muted); }
+.ui .lab-device-details p { margin-top: 8px; }
+.lab-device-details summary { cursor: pointer; }
+
+.stock-meter { padding: 0; }
+.stock-meter__label { display: flex; justify-content: space-between; align-items: baseline; gap: 5px; margin-bottom: 10px; }
+.stock-meter__label strong { font-size: 27px; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.stock-meter__label strong small { font-size: 13px; font-weight: 400; color: var(--muted); }
+.stock-meter__label > span { font-size: 12px; color: var(--muted); }
+.stock-meter progress { height: 3px; border-radius: 4px; background: var(--line); }
+.stock-meter progress::-webkit-progress-bar { background: var(--line); border-radius: 4px; }
+.stock-meter progress::-webkit-progress-value { background: var(--accent); border-radius: 4px; }
+.stock-meter progress::-moz-progress-bar { background: var(--accent); border-radius: 4px; }
+
+.lab-request { display: grid; gap: 12px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+.lab-request__quantity { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lab-request__quantity > div:first-child { display: grid; gap: 2px; min-width: 0; }
+.lab-request__quantity .field__label { font-size: 13px; }
+.lab-request__quantity .muted.small, .lab-request__quantity small { font-size: 12px; }
+.lab-quota-note { display: block; margin-top: 0; padding-left: 0; border-left: 0; font-size: 13px; color: var(--warn); white-space: normal; overflow-wrap: anywhere; }
+.lab-device > .row--end { margin-top: 0; }
+.lab-device > .row--end > .btn { width: 100%; font-size: 13px; padding: 8px 10px; }
+.lab-device.is-picked > .row--end > .btn { color: var(--accent-text); border-color: var(--accent-line); }
+
+.quantity-stepper { height: 38px; flex-shrink: 0; }
+.quantity-stepper button { width: 32px; height: 36px; font-size: 20px; }
+.quantity-stepper input { width: 28px; font-size: 14px; font-weight: 400; }
+
+.lab-cart { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: min(1248px, calc(100% - 72px)); padding: 16px 20px; background: var(--panel); border-color: var(--line-strong); border-radius: var(--radius); display: flex; gap: 16px; align-items: center; box-shadow: var(--shadow-lg); z-index: 25; }
+.lab-cart .lab-cart__summary { font-size: 14px; }
+.lab-cart .lab-cart__summary b { font-variant-numeric: tabular-nums; }
+.lab-cart .lab-cart__hint { display: block; color: var(--muted); font-size: 13px; }
+.lab-cart .toolbar__spacer { display: none; }
+
+.participant-records { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.participant-ui .record-metrics { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
+.participant-ui .record-metrics b { font-size: 26px; color: var(--fg); font-weight: 600; margin-right: 5px; font-variant-numeric: tabular-nums; }
+.participant-records .inbox > li { padding: 20px; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.participant-records .inbox > li > div { min-width: 0; overflow-wrap: anywhere; display: grid; gap: 6px; }
+.participant-records .inbox h3 { font-size: 15px; line-height: 1.8; font-weight: 600; margin: 0; flex: 1; min-width: 0; }
+.participant-records .inbox .badge { flex-shrink: 0; }
+.participant-ui .request-purpose { font-size: 13px; margin-top: 0; }
+.participant-ui .request-purpose summary { cursor: pointer; color: var(--muted); }
+.participant-ui .request-purpose p { margin: 10px 0 0; line-height: 1.8; overflow-wrap: anywhere; }
+.participant-ui .loan-meta { font-size: 12px; }
+.participant-ui .collection-note { padding: 14px 20px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+
+
+/* ---------- project ---------- */
+.ui .participant-project .project-layout { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 24px; align-items: start; }
+.project-editor-main { display: grid; gap: 16px; min-width: 0; }
+.project-editor-main > section { scroll-margin-top: 110px; margin: 0; }
+.participant-ui .form-section { padding: 22px; }
+.participant-project .form-section > .field { margin-top: 20px; }
+.participant-project .form-section > .two { margin-bottom: 0; }
+.participant-project .form-section > .field__hint { margin-top: 6px; }
+.participant-ui .form-title { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.participant-ui .form-title span { font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
+.participant-ui .form-title h2 { font-size: 16px; font-weight: 600; margin: 0; }
+.ui .participant-project .evidence-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.evidence-grid .field { margin-bottom: 0; }
+.participant-ui .evidence-grid .textarea { min-height: 140px; }
+.participant-ui .save-indicator { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+.participant-ui .save-indicator::before { content: ''; height: 6px; width: 6px; border-radius: 50%; background: var(--ok); flex-shrink: 0; }
+.participant-ui .save-indicator.is-dirty::before { background: var(--warn-fill); }
+.participant-ui .save-indicator.is-error::before { background: var(--danger); }
+.participant-ui .save-indicator.is-saving::before { background: var(--accent); animation: save-pulse 1s infinite; }
+@keyframes save-pulse { 50% { opacity: .35; } }
+.participant-ui .upload-zone { border: 1px dashed var(--line-strong); border-radius: var(--radius); padding: 18px; display: flex; align-items: center; justify-content: space-between; gap: 18px; background: var(--bg-2); }
+.participant-ui .upload-zone b { font-size: 14px; font-weight: 600; }
+.participant-ui .upload-zone p { margin: 5px 0 0; font-size: 14px; }
+.participant-ui .file-icon { height: 32px; width: 32px; border: 1px solid var(--line-strong); display: grid; place-items: center; font-size: 12px; color: var(--muted); border-radius: var(--radius); flex-shrink: 0; }
+.participant-project .inbox .file-name { overflow-wrap: anywhere; }
+.participant-ui .project-side { position: sticky; top: 100px; align-self: start; }
+.participant-ui .project-side > .card { padding: 20px; }
+.participant-ui .project-side h2 { font-size: 15px; font-weight: 600; margin: 0; }
+.participant-ui .project-side h3 { font-size: 15px; font-weight: 600; margin: 0; }
+.participant-ui .section-nav { display: grid; gap: 2px; margin-top: 12px; }
+.participant-ui .section-nav a, .participant-ui .section-nav button { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; width: 100%; color: var(--muted); font-size: 13px; padding: 10px 0; border: 0; background: none; cursor: pointer; text-align: left; }
+.participant-ui .section-nav a:hover, .participant-ui .section-nav button:hover { color: var(--fg); }
+.participant-ui .section-nav b, .participant-ui .section-nav .num { font-size: 13px; color: var(--dim); font-family: var(--font-mono); font-weight: 400; }
+.participant-ui .project-side .text-link { color: var(--fg); border: 0; background: none; padding: 0; font-size: 13px; cursor: pointer; text-align: left; }
+.participant-ui .participant-ui .project-side .text-link:hover { color: var(--accent-text); }
+.participant-ui .draft-actions { padding: 14px 0; gap: 12px; display: flex; justify-content: space-between; align-items: center; }
+.participant-ui .draft-actions .btn { min-width: 0; }
+.participant-project .saved { font-size: 13px; }
+.participant-ui .separator { height: 1px; background: var(--line); margin: 20px 0; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1200px) {
+  .ui .participant-ui .overview-grid { grid-template-columns: minmax(0, 1fr) 280px; }
+  .participant-ui .member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .workspace-card { min-height: 174px; }
+}
+@media (max-width: 1100px) {
+  .participant-ui { padding-left: 24px; padding-right: 24px; }
+  .topbar--participant { gap: 12px; padding: 0 24px; }
+  .topbar--participant .topbar__nav a { padding: 8px 10px; }
+  .topbar--participant .topbar__name { display: none; }
+  .workspace-grid { grid-template-columns: 1fr; }
+  .workspace-card { min-height: 155px; }
+  .workspace-card .module-title { flex-wrap: nowrap; }
+  .ui .participant-project .project-layout { grid-template-columns: minmax(0, 1fr) 230px; }
+  .pass-functions { gap: 12px; }
+}
+@media (max-width: 900px) {
+  .ui .participant-ui.hardware-lab .model-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .participant-ui .participant-records, .ui .participant-project .evidence-grid { grid-template-columns: 1fr; }
+  .team-side { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .participant-ui { padding: 26px 18px 100px; }
+  .participant-ui > .page-head { margin-bottom: 0; }
+  .participant-ui h1, .ui .participant-ui .ui-title, .ui .participant-ui .ui-h2 { font-size: 26px; }
+  .participant-ui .page-head { align-items: flex-start; flex-wrap: wrap; gap: 14px; }
+  .participant-ui .page-head > .btn { font-size: 14px; }
+  .ui .participant-ui .overview-grid, .ui .participant-project .project-layout { grid-template-columns: 1fr; }
+  .overview-side { display: block; }
+  .participation-flow, .participant-ui .project-side { position: static; }
+  .participant-ui .project-side { order: -1; }
+  .participation-flow .card-head { padding: 18px 20px; }
+  .flow-body { padding: 20px; }
+  .workspace-card { min-height: 152px; padding: 20px; }
+  .workspace-card .module-title { flex-wrap: wrap; }
+  .registration-summary { grid-template-columns: 1fr 1fr; }
+  .participant-ui .member-card { padding: 16px; }
+  .participant-ui .member-foot { align-items: flex-start; }
+  .team-side { grid-template-columns: 1fr; }
+  .team-side > .card { min-height: 0; }
+  .participant-ui .input, .participant-ui .select, .participant-ui .textarea { font-size: 16px; }
+  .participant-ui .btn { white-space: normal; }
+  .participant-ui .inbox > li { flex-wrap: wrap; }
+  .lab-filters { padding-bottom: 14px; }
+  .lab-filters .search { max-width: none; flex: 1 1 100%; }
+  .lab-filter-meta { margin-left: 0; }
+  .participant-ui .record-metrics { gap: 16px; font-size: 13px; }
+  .participant-ui .record-metrics b { font-size: 23px; }
+  .participant-records .inbox > li, .participant-ui .collection-note { padding: 16px; }
+  .participant-records .inbox h3 { flex-basis: 100%; }
+  .lab-cart { bottom: 12px; width: calc(100% - 36px); padding: 12px; gap: 10px; flex-wrap: wrap; }
+  .lab-cart .btn { font-size: 13px; padding: 8px 12px; }
+  .lab-cart .lab-cart__summary { font-size: 14px; flex: 1; min-width: 140px; }
+  .lab-cart .lab-cart__hint { font-size: 13px; }
+  /* 清空按钮在手机上保留：清错清单比省一行高度重要 */
+  .lab-cart .btn--quiet { display: inline-flex; }
+  .participant-ui .form-section { padding: 18px; }
+  .participant-ui .evidence-grid .textarea { min-height: 110px; }
+  .participant-ui .project-side > .card { padding: 16px; }
+  .participant-ui .project-side .section-nav { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0 0; }
+  .participant-ui .project-side .section-nav a, .participant-ui .project-side .section-nav button { gap: 8px; padding: 4px 0; width: auto; }
+  .participant-ui .draft-actions { flex-wrap: wrap; }
+  .participant-ui .participant-project .draft-actions .btn { font-size: 13px; padding: 9px 12px; }
+  .dialog--identity .pass-name { font-size: 20px; }
+  .topbar--participant { padding: 12px 18px; min-height: 0; flex-wrap: wrap; gap: 12px; row-gap: 12px; }
+  .topbar--participant .topbar__brand img { width: 116px; }
+  .topbar--participant .topbar__user { gap: 8px; }
+  .topbar--participant .topbar__nav { order: 3; flex: 1 1 100%; overflow-x: auto; scrollbar-width: none; gap: 8px; margin-left: 0; }
+  .topbar--participant .topbar__nav a { padding: 7px 12px; font-size: 14px; white-space: nowrap; }
+  .topbar--participant .pass-trigger { font-size: 13px; padding: 7px 12px; }
+}
+@media (max-width: 520px) {
+  .ui .participant-ui.hardware-lab .model-grid, .participant-ui .member-grid { grid-template-columns: 1fr; }
+  .participant-ui .member-card { min-height: 0; padding: 16px; }
+  /* Same specificity as the base rule, later in the file, so the single column wins. */
+  .participant-ui .team-side { grid-template-columns: 1fr; }
+  .participant-ui .team-side > .card { min-height: 0; }
+  .registration-summary { grid-template-columns: 1fr; }
+  .participant-ui .record-metrics { gap: 12px; }
+  .participant-ui .record-metrics b { margin-right: 2px; }
+  .lab-request__quantity { flex-wrap: wrap; }
+  .participant-ui .row { min-width: 0; }
+  .participant-ui .badge { white-space: normal; }
+}
+/* The app stylesheet keeps .booth-badge on one line; a 30-char Latin booth code or a
+   30-char Chinese zone must wrap inside the header instead of pushing the page wide.
+   Global (not scoped to .participant-ui): the same badge also renders on admin and
+   judge pages, which don't carry the participant scope. */
+.booth-badge { white-space: normal; max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+.booth-badge .mono, .booth-badge small {
+  max-width: 100%; min-width: 0; overflow-wrap: anywhere; white-space: normal; }
+.page-head > div, .page-head .row > *, .participant-team .team-layout-v2 > * { min-width: 0; }
+.page-head h1 { overflow-wrap: anywhere; }
+@media (max-width: 430px) {
+  .workspace-grid { grid-template-columns: 1fr; }
+  .workspace-card { min-height: 186px; }
+  .participant-ui .page-head > .btn { font-size: 13px; padding: 8px 12px; }
+}
+@media (max-width: 380px) {
+  .topbar--participant .avatar { display: none; }
+  .topbar--participant .topbar__nav { gap: 4px; }
+  .topbar--participant .topbar__nav a { padding: 7px 9px; }
+  .participant-ui { padding-left: 14px; padding-right: 14px; }
+}
+
+/* Keep the account entry available on narrow screens as well. */
+.topbar--participant .topbar__user .account-name { display: inline-block; max-width: 100px; }
+@media (max-width: 600px) {
+  .topbar--participant .topbar__user .account-name { max-width: 64px; }
+  .topbar--participant .topbar__user > .muted.small,
+  .topbar--participant .topbar__user > .avatar { display: none; }
+}
+
+
+/* Account and application actions share the cancellation page's mobile rhythm. */
+@media (max-width: 600px) {
+  .ui .account-page, .ui .participant-ui:has(.apply) { padding-left: 16px; padding-right: 16px; }
+  .ui .account-page .btn, .ui .participant-ui .apply .btn { min-height: 48px; box-sizing: border-box; }
+  .ui .account-page .btn { width: 100%; justify-content: center; }
+  .ui .account-page .row:has(.btn) { flex-wrap: wrap; gap: 12px; }
+  .ui .account-page .row:has(.btn) > .btn { flex: 0 0 100%; }
+  .ui .account-page .card { min-width: 0; }
+  .ui .account-page code, .ui .account-page p { overflow-wrap: anywhere; }
+  .ui .participant-ui .apply__actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .ui .participant-ui .apply__actions .saved { margin-right: 0; }
+  .ui .participant-ui .apply__actions .btn { width: 100%; justify-content: center; }
+  .ui .participant-ui .apply .inline-add { gap: 12px; }
+  .ui .participant-ui .apply .inline-add .input { min-width: 0; min-height: 48px; }
+  .ui .participant-ui .apply .inline-add .btn { flex-shrink: 0; }
+  .ui .participant-ui .apply .steps__link { min-height: 48px; }
+}
+
+/* Make the quantity controls comfortable to tap without changing the card layout. */
+@media (max-width: 640px) {
+  .quantity-stepper { height: 46px; }
+  .quantity-stepper button { width: 44px; height: 44px; }
+  .quantity-stepper input { width: 36px; min-height: 44px; font-size: 16px; }
+}

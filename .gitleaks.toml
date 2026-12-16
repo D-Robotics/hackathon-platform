@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "RFC 6455 Section 1.3 standard example Sec-WebSocket-Key ('the sample nonce') used in legacy GraphQL WebSocket rejection tests"
+regexes = [
+  '''dGhlIHNhbXBsZSBub25jZQ==''',
+]
